@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Content Viewer – ERT Odisha</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>tailwind.config = { theme: { extend: { colors: { sky: '#3A86FF', sun: '#FFBE0B', dark: '#1A1A2E', bg: '#F0F7FF'}, fontFamily: { baloo: ['"Baloo 2"', 'cursive'], nunito: ['Nunito', 'sans-serif']}}}}</script>
@@ -11,24 +14,34 @@
 <script src="https://cdn.jsdelivr.net/npm/katex@0.13.18/dist/katex.min.js"></script>
 <style>
   body { font-family: 'Nunito', sans-serif; background-color: #F0F7FF; -webkit-tap-highlight-color: transparent;}
-  .nav-bar { background: white; padding: 15px 5%; display: flex; align-items: center; gap: 15px; position: sticky; top: 0; z-index: 50; box-shadow: 0 4px 12px rgba(58,134,255,0.05); }
-  .back-btn { width: 40px; height: 40px; background: #f8fafc; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: #1A1A2E; cursor: pointer; border: 1px solid #e2e8f0; text-decoration: none;}
-  
-  .reading-content p, .prose p { font-size: 1.1rem; line-height: 1.8; color: #334155; margin-bottom: 1em; }
+  .nav-bar { background: white; padding: 15px 5%; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; box-shadow: 0 4px 12px rgba(58,134,255,0.05); }
+  .back-btn { width: 40px; height: 40px; background: #f8fafc; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: #1A1A2E; cursor: pointer; border: 1px solid #e2e8f0; text-decoration: none; transition: background 0.2s;}
+  .back-btn:hover { background: #e2e8f0; }
+
+  /* Rich Content & Quill Typography Overrides (Restoring Tailwind Preflight Resets) */
+  .reading-content h1, .prose h1 { font-family: 'Baloo 2', cursive; font-size: 1.75rem; font-weight: 800; color: #1A1A2E; margin: 0.9em 0 0.45em; line-height: 1.3; }
+  .reading-content h2, .prose h2 { font-family: 'Baloo 2', cursive; font-size: 1.45rem; font-weight: 700; color: #1A1A2E; margin: 0.8em 0 0.4em; line-height: 1.35; }
+  .reading-content h3, .prose h3 { font-family: 'Baloo 2', cursive; font-size: 1.2rem; font-weight: 700; color: #1e293b; margin: 0.7em 0 0.35em; line-height: 1.4; }
+  .reading-content p, .prose p { font-size: 1.1rem; line-height: 1.8; color: #334155; margin-bottom: 1em; white-space: pre-line; }
   .reading-content ul, .prose ul { padding-left: 1.5rem; margin-bottom: 1em; list-style-type: disc;}
   .reading-content ol, .prose ol { padding-left: 1.5rem; margin-bottom: 1em; list-style-type: decimal;}
-  .reading-content li, .prose li { margin-bottom: 0.5em; color: #334155; }
+  .reading-content li, .prose li { margin-bottom: 0.5em; color: #334155; line-height: 1.7; }
+  .reading-content a, .prose a { color: #3A86FF; text-decoration: underline; font-weight: 700; }
+  .reading-content blockquote, .prose blockquote { border-left: 4px solid #3A86FF; padding-left: 1rem; color: #475569; font-style: italic; margin: 1em 0; background: #f8fafc; padding: 0.75rem 1rem; border-radius: 0 12px 12px 0; }
   .reading-content img, .prose img { max-width: 100%; border-radius: 12px; margin: 1em 0; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
 </style>
 </head>
 <body class="text-slate-700">
 
   <nav class="nav-bar">
-    <a href="#" onclick="window.history.back(); return false;" class="back-btn">❮</a>
-    <div>
-      <h1 class="font-baloo text-xl font-bold text-dark leading-tight truncate max-w-[250px]" id="page-title">Loading...</h1>
-      <p class="text-xs font-bold text-sky uppercase tracking-widest" id="page-subtitle">...</p>
+    <div class="flex items-center gap-4 min-w-0">
+      <button type="button" onclick="handleSmartBack()" class="back-btn flex-shrink-0" aria-label="Go Back">❮</button>
+      <div class="min-w-0">
+        <h1 class="font-baloo text-xl font-bold text-dark leading-tight truncate max-w-[240px] sm:max-w-md" id="page-title">Loading...</h1>
+        <p class="text-xs font-bold text-sky uppercase tracking-widest" id="page-subtitle">...</p>
+      </div>
     </div>
+    <a href="index.html" class="back-btn flex-shrink-0" title="Home">🏠</a>
   </nav>
 
   <main class="max-w-4xl mx-auto px-5 py-8">
@@ -42,7 +55,7 @@
       <div class="text-5xl mb-4 opacity-50" id="error-icon">📂</div>
       <h2 class="font-baloo text-2xl font-bold text-dark mb-2" id="error-title">No Content Yet</h2>
       <p class="text-slate-500" id="error-desc">Teachers haven't published content for this specific section yet. Check back soon!</p>
-      <button onclick="window.history.back()" class="mt-6 bg-sky text-white px-6 py-2 rounded-xl font-bold shadow-sm hover:bg-blue-600 transition">Go Back</button>
+      <button type="button" onclick="handleSmartBack()" class="mt-6 bg-sky text-white px-6 py-2.5 rounded-xl font-bold shadow-sm hover:bg-blue-600 transition">❮ Go Back</button>
     </div>
 
     <!-- LESSON PLAN MENU (1-10) -->
@@ -57,41 +70,68 @@
     <div id="view-qa-menu" class="hidden">
       <h3 class="font-baloo text-2xl font-bold text-dark mb-6 text-center">Select Question Type</h3>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <a id="link-qa-vshort" href="#" class="bg-gradient-to-br from-[#FFF3CC] to-[#FFE680] p-6 rounded-2xl flex items-center gap-4 text-yellow-800 shadow-sm transition transform active:scale-95"><div class="text-4xl">⚡</div><div><h4 class="font-bold text-lg">Very Short Answer</h4><p class="text-sm opacity-80">ଅତି ସଂକ୍ଷିପ୍ତ ଉତ୍ତର</p></div></a>
-        <a id="link-qa-short" href="#" class="bg-gradient-to-br from-[#D4F5EC] to-[#A8EDD9] p-6 rounded-2xl flex items-center gap-4 text-emerald-800 shadow-sm transition transform active:scale-95"><div class="text-4xl">📝</div><div><h4 class="font-bold text-lg">Short Answer</h4><p class="text-sm opacity-80">ସଂକ୍ଷିପ୍ତ ଉତ୍ତର</p></div></a>
-        <a id="link-qa-long" href="#" class="bg-gradient-to-br from-[#D6EAFF] to-[#AACEFF] p-6 rounded-2xl flex items-center gap-4 text-blue-800 shadow-sm transition transform active:scale-95"><div class="text-4xl">✍️</div><div><h4 class="font-bold text-lg">Long Answer</h4><p class="text-sm opacity-80">ଦୀର୍ଘ ଉତ୍ତର</p></div></a>
-        <a id="link-qa-obj" href="#" class="bg-gradient-to-br from-[#EDE0FF] to-[#D4BAFF] p-6 rounded-2xl flex items-center gap-4 text-purple-800 shadow-sm transition transform active:scale-95"><div class="text-4xl">🎯</div><div><h4 class="font-bold text-lg">Objective</h4><p class="text-sm opacity-80">ବସ୍ତୁନିଷ୍ଠ ପ୍ରଶ୍ନ</p></div></a>
+        <a id="link-qa-vshort" href="#" class="bg-gradient-to-br from-[#FFF3CC] to-[#FFE680] p-6 rounded-2xl flex items-center justify-between gap-4 text-yellow-900 shadow-sm transition transform active:scale-95">
+          <div class="flex items-center gap-4"><div class="text-4xl">⚡</div><div><h4 class="font-bold text-lg">Very Short Answer</h4><p class="text-sm opacity-80">ଅତି ସଂକ୍ଷିପ୍ତ ଉତ୍ତର</p></div></div>
+          <span id="badge-qa_very_short" class="hidden text-xs font-extrabold px-2.5 py-1 rounded-full bg-white/80 text-yellow-900 shadow-sm"></span>
+        </a>
+        <a id="link-qa-short" href="#" class="bg-gradient-to-br from-[#D4F5EC] to-[#A8EDD9] p-6 rounded-2xl flex items-center justify-between gap-4 text-emerald-900 shadow-sm transition transform active:scale-95">
+          <div class="flex items-center gap-4"><div class="text-4xl">📝</div><div><h4 class="font-bold text-lg">Short Answer</h4><p class="text-sm opacity-80">ସଂକ୍ଷିପ୍ତ ଉତ୍ତର</p></div></div>
+          <span id="badge-qa_short" class="hidden text-xs font-extrabold px-2.5 py-1 rounded-full bg-white/80 text-emerald-900 shadow-sm"></span>
+        </a>
+        <a id="link-qa-long" href="#" class="bg-gradient-to-br from-[#D6EAFF] to-[#AACEFF] p-6 rounded-2xl flex items-center justify-between gap-4 text-blue-900 shadow-sm transition transform active:scale-95">
+          <div class="flex items-center gap-4"><div class="text-4xl">✍️</div><div><h4 class="font-bold text-lg">Long Answer</h4><p class="text-sm opacity-80">ଦୀର୍ଘ ଉତ୍ତର</p></div></div>
+          <span id="badge-qa_long" class="hidden text-xs font-extrabold px-2.5 py-1 rounded-full bg-white/80 text-blue-900 shadow-sm"></span>
+        </a>
+        <a id="link-qa-obj" href="#" class="bg-gradient-to-br from-[#EDE0FF] to-[#D4BAFF] p-6 rounded-2xl flex items-center justify-between gap-4 text-purple-900 shadow-sm transition transform active:scale-95">
+          <div class="flex items-center gap-4"><div class="text-4xl">🎯</div><div><h4 class="font-bold text-lg">Objective</h4><p class="text-sm opacity-80">ବସ୍ତୁନିଷ୍ଠ ପ୍ରଶ୍ନ</p></div></div>
+          <span id="badge-qa_objective" class="hidden text-xs font-extrabold px-2.5 py-1 rounded-full bg-white/80 text-purple-900 shadow-sm"></span>
+        </a>
       </div>
     </div>
 
-    <!-- NEW: QA FLASHCARD UI -->
-    <div id="view-qa-flashcard" class="hidden max-w-2xl mx-auto">
-      <div class="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-slate-100 relative">
-         <div class="absolute top-0 right-0 bg-blue-50 text-sky px-3 py-1 rounded-bl-xl rounded-tr-3xl text-xs font-bold border-b border-l border-blue-100 shadow-sm" id="qa-author-badge">👨‍🏫 By Teacher</div>
-         
-         <div class="flex justify-between items-center mb-6 mt-4">
-           <span class="font-bold text-slate-500 bg-slate-50 border border-slate-200 px-4 py-1.5 rounded-full text-sm" id="qa-progress">Q: 1/5</span>
-         </div>
-         
-         <!-- Question Text -->
-         <h2 class="font-baloo text-2xl md:text-3xl font-bold text-dark mb-8 leading-snug" id="qa-question-text">Question goes here?</h2>
-         
-         <div class="text-center" id="qa-btn-container">
-            <button class="bg-sky text-white font-bold text-lg px-8 py-3 rounded-xl shadow-lg hover:bg-blue-600 transition w-full md:w-auto" onclick="toggleQAAnswer()">👁️ View Answer</button>
-         </div>
+    <!-- QA FLASHCARD & LIST UI -->
+    <div id="view-qa-flashcard" class="hidden max-w-3xl mx-auto">
+      <!-- Mode Switcher: Flashcard vs Read All List -->
+      <div class="flex justify-between items-center mb-5 bg-white p-2 rounded-2xl shadow-sm border border-slate-100">
+        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider pl-3" id="qa-total-label">Questions</span>
+        <div class="flex gap-1 bg-slate-100 p-1 rounded-xl">
+          <button type="button" id="btn-mode-card" onclick="setQAMode('card')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky text-white shadow-sm transition">🃏 Flashcards</button>
+          <button type="button" id="btn-mode-list" onclick="setQAMode('list')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-dark transition">📋 Read All List</button>
+        </div>
+      </div>
 
-         <!-- Answer Text -->
-         <div id="qa-answer-container" class="hidden mt-8 pt-8 border-t-2 border-dashed border-slate-100">
-            <h3 class="text-xs font-bold text-emerald-600 uppercase tracking-widest mb-4 bg-emerald-50 inline-block px-3 py-1 rounded-lg">Explanation / Answer</h3>
-            <div id="qa-answer-text" class="text-slate-700 text-lg leading-relaxed prose max-w-none">Answer goes here</div>
-         </div>
+      <!-- Flashcard Mode Container -->
+      <div id="qa-card-mode">
+        <div class="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-slate-100 relative">
+           <div class="absolute top-0 right-0 bg-blue-50 text-sky px-3 py-1 rounded-bl-xl rounded-tr-3xl text-xs font-bold border-b border-l border-blue-100 shadow-sm" id="qa-author-badge">👨‍🏫 By Teacher</div>
+           
+           <div class="flex justify-between items-center mb-6 mt-4">
+             <span class="font-bold text-slate-500 bg-slate-50 border border-slate-200 px-4 py-1.5 rounded-full text-sm" id="qa-progress">Q: 1/5</span>
+           </div>
+           
+           <!-- Question Text -->
+           <h2 class="font-baloo text-2xl md:text-3xl font-bold text-dark mb-8 leading-snug" id="qa-question-text">Question goes here?</h2>
+           
+           <div class="text-center" id="qa-btn-container">
+              <button type="button" class="bg-sky text-white font-bold text-lg px-8 py-3 rounded-xl shadow-lg hover:bg-blue-600 transition w-full md:w-auto" onclick="toggleQAAnswer()">👁️ View Answer</button>
+           </div>
+
+           <!-- Answer Text -->
+           <div id="qa-answer-container" class="hidden mt-8 pt-8 border-t-2 border-dashed border-slate-100">
+              <h3 class="text-xs font-bold text-emerald-600 uppercase tracking-widest mb-4 bg-emerald-50 inline-block px-3 py-1 rounded-lg">Explanation / Answer</h3>
+              <div id="qa-answer-text" class="text-slate-700 text-lg leading-relaxed prose max-w-none">Answer goes here</div>
+           </div>
+        </div>
+        
+        <!-- Navigation -->
+        <div class="flex justify-between items-center mt-6 gap-4">
+           <button type="button" onclick="prevQA()" id="qa-prev-btn" class="bg-white text-slate-600 font-bold px-6 py-3.5 rounded-xl shadow-sm border border-slate-200 disabled:opacity-40 disabled:cursor-not-allowed flex-1">❮ Prev</button>
+           <button type="button" onclick="nextQA()" id="qa-next-btn" class="bg-dark text-white font-bold px-6 py-3.5 rounded-xl shadow-md disabled:opacity-40 disabled:cursor-not-allowed flex-1">Next ❯</button>
+        </div>
       </div>
-      
-      <!-- Navigation -->
-      <div class="flex justify-between items-center mt-6 gap-4">
-         <button onclick="prevQA()" id="qa-prev-btn" class="bg-white text-slate-600 font-bold px-6 py-3.5 rounded-xl shadow-sm border border-slate-200 disabled:opacity-40 disabled:cursor-not-allowed flex-1">❮ Prev</button>
-         <button onclick="nextQA()" id="qa-next-btn" class="bg-dark text-white font-bold px-6 py-3.5 rounded-xl shadow-md disabled:opacity-40 disabled:cursor-not-allowed flex-1">Next ❯</button>
-      </div>
+
+      <!-- Read All List Mode Container -->
+      <div id="qa-list-mode" class="hidden space-y-4"></div>
     </div>
 
     <!-- STANDARD READING VIEW -->
@@ -104,8 +144,8 @@
       <div id="quiz-intro" class="bg-white rounded-3xl p-8 text-center shadow-sm border border-slate-100 mb-6">
         <div class="text-6xl mb-4">🏆</div>
         <h2 class="font-baloo text-3xl font-bold text-dark mb-2">Ready to Play?</h2>
-        <p class="text-slate-500 mb-6">Test your knowledge on this chapter!</p>
-        <button onclick="startQuiz()" class="bg-sky text-white font-bold text-xl px-10 py-3 rounded-full shadow-lg">Start Quiz</button>
+        <p class="text-slate-500 mb-6" id="quiz-count-subtitle">Test your knowledge on this chapter!</p>
+        <button type="button" onclick="startQuiz()" class="bg-sky text-white font-bold text-xl px-10 py-3 rounded-full shadow-lg hover:bg-blue-600 transition">Start Quiz</button>
       </div>
 
       <div id="quiz-area" class="hidden">
@@ -124,15 +164,21 @@
         <div class="text-6xl mb-4" id="result-emoji">🎉</div>
         <h2 class="font-baloo text-3xl font-bold text-dark mb-2" id="result-title">Quiz Complete!</h2>
         <p class="text-lg text-slate-600 mb-6">You scored <strong class="text-sky text-2xl" id="final-score">0</strong> out of <span id="total-qs">0</span></p>
-        <button onclick="location.reload()" class="bg-slate-100 text-slate-600 font-bold px-8 py-3 rounded-xl hover:bg-slate-200">Play Again</button>
+        <div class="flex justify-center gap-3">
+          <button type="button" onclick="startQuiz()" class="bg-sky text-white font-bold px-8 py-3 rounded-xl shadow hover:bg-blue-600 transition">🔄 Play Again</button>
+          <button type="button" onclick="handleSmartBack()" class="bg-slate-100 text-slate-600 font-bold px-6 py-3 rounded-xl hover:bg-slate-200 transition">Back to Menu</button>
+        </div>
       </div>
     </div>
 
   </main>
 
 <script type="module">
-  import { fetchLiveContent } from './firebase-engine.js';
+  import { fetchLiveContent, getChapterContentCounts } from './firebase-engine.js';
 
+  let currentClassId = '1';
+  let currentSubjectKey = 'odia';
+  let currentChapterNum = '01';
   let currentContentType = '';
   
   // Quiz Variables
@@ -143,6 +189,30 @@
   // Flashcard Variables
   let qaDataArray = [];
   let currentQAIndex = 0;
+  let currentQAMode = 'card';
+
+  function renderMathInContainer(container) {
+    if (!window.katex || !container) return;
+    const formulas = container.querySelectorAll('.ql-formula[data-value]');
+    formulas.forEach(el => {
+      if (!el.innerHTML.trim()) {
+        try {
+          window.katex.render(el.getAttribute('data-value'), el, { throwOnError: false });
+        } catch (e) {}
+      }
+    });
+  }
+
+  window.handleSmartBack = () => {
+    const baseViewer = `viewer.html#class=${currentClassId}&subject=${currentSubjectKey}&chapter=${currentChapterNum}&type=`;
+    if (currentContentType.startsWith('lesson_') && currentContentType !== 'lesson_menu') {
+      window.location.hash = `#class=${currentClassId}&subject=${currentSubjectKey}&chapter=${currentChapterNum}&type=lesson_menu`;
+    } else if (currentContentType.startsWith('qa_')) {
+      window.location.hash = `#class=${currentClassId}&subject=${currentSubjectKey}&chapter=${currentChapterNum}&type=qa`;
+    } else {
+      window.location.href = `content.html#class=${currentClassId}&subject=${currentSubjectKey}&chapter=${currentChapterNum}`;
+    }
+  };
 
   function hideAllViews() {
     document.getElementById('loader').classList.add('hidden');
@@ -151,29 +221,45 @@
     document.getElementById('view-lesson-menu').classList.add('hidden');
     document.getElementById('view-reading').classList.add('hidden');
     document.getElementById('view-quiz').classList.add('hidden');
+    document.getElementById('quiz-intro').classList.add('hidden');
+    document.getElementById('quiz-area').classList.add('hidden');
+    document.getElementById('quiz-result').classList.add('hidden');
     document.getElementById('view-qa-flashcard').classList.add('hidden');
   }
 
   async function parseURL() {
     const hashString = window.location.hash.substring(1);
     const urlParams = new URLSearchParams(hashString);
-    const classId = urlParams.get('class') || '1';
-    const subjectKey = urlParams.get('subject') || 'odia';
-    const chapterNum = urlParams.get('chapter') || '01';
+    currentClassId = urlParams.get('class') || '1';
+    currentSubjectKey = urlParams.get('subject') || 'odia';
+    currentChapterNum = urlParams.get('chapter') || '01';
     currentContentType = urlParams.get('type') || 'notes';
 
-    document.getElementById('page-subtitle').innerText = `Class ${classId} • Ch ${chapterNum}`;
+    document.getElementById('page-subtitle').innerText = `Class ${currentClassId} • Ch ${currentChapterNum}`;
     hideAllViews();
 
     // 1. Render Q&A Menu
     if (currentContentType === 'qa') {
       document.getElementById('page-title').innerText = "Question & Answer";
-      const baseHash = `#class=${classId}&subject=${subjectKey}&chapter=${chapterNum}&type=`;
+      const baseHash = `#class=${currentClassId}&subject=${currentSubjectKey}&chapter=${currentChapterNum}&type=`;
       document.getElementById('link-qa-vshort').href = baseHash + 'qa_very_short';
       document.getElementById('link-qa-short').href = baseHash + 'qa_short';
       document.getElementById('link-qa-long').href = baseHash + 'qa_long';
       document.getElementById('link-qa-obj').href = baseHash + 'qa_objective';
       document.getElementById('view-qa-menu').classList.remove('hidden');
+
+      getChapterContentCounts(currentClassId, currentSubjectKey, currentChapterNum).then(counts => {
+        ['qa_very_short', 'qa_short', 'qa_long', 'qa_objective'].forEach(k => {
+          const badge = document.getElementById('badge-' + k);
+          if (!badge) return;
+          if (counts[k] > 0) {
+            badge.innerText = `${counts[k]} Qs`;
+            badge.classList.remove('hidden');
+          } else {
+            badge.classList.add('hidden');
+          }
+        });
+      }).catch(() => {});
       return;
     } 
 
@@ -182,10 +268,22 @@
       document.getElementById('page-title').innerText = "Lesson Plans";
       let lessonHTML = '';
       for(let i=1; i<=10; i++) {
-         lessonHTML += `<a href="#class=${classId}&subject=${subjectKey}&chapter=${chapterNum}&type=lesson_${i}" class="bg-gradient-to-br from-[#D4F5EC] to-[#A8EDD9] p-4 rounded-2xl flex flex-col items-center justify-center gap-2 text-emerald-800 shadow-sm transition transform active:scale-95 text-center"><div class="text-3xl">📋</div><h4 class="font-bold text-sm">Lesson Note ${i}</h4></a>`;
+         lessonHTML += `
+           <a href="#class=${currentClassId}&subject=${currentSubjectKey}&chapter=${currentChapterNum}&type=lesson_${i}" class="bg-gradient-to-br from-[#D4F5EC] to-[#A8EDD9] p-4 rounded-2xl flex flex-col items-center justify-center gap-2 text-emerald-900 shadow-sm transition transform active:scale-95 text-center relative">
+             <span id="badge-lesson_${i}" class="hidden absolute top-2 right-2 text-[0.65rem] font-extrabold px-2 py-0.5 rounded-full bg-white/85 text-emerald-800 shadow-sm">✓</span>
+             <div class="text-3xl">📋</div>
+             <h4 class="font-bold text-sm">Lesson Note ${i}</h4>
+           </a>`;
       }
       document.getElementById('lesson-tiles-container').innerHTML = lessonHTML;
       document.getElementById('view-lesson-menu').classList.remove('hidden');
+
+      getChapterContentCounts(currentClassId, currentSubjectKey, currentChapterNum).then(counts => {
+        for (let i = 1; i <= 10; i++) {
+          const badge = document.getElementById(`badge-lesson_${i}`);
+          if (badge && counts[`lesson_${i}`] > 0) badge.classList.remove('hidden');
+        }
+      }).catch(() => {});
       return;
     }
 
@@ -194,27 +292,30 @@
     document.getElementById('page-title').innerText = "Loading...";
 
     try {
-      const dbContent = await fetchLiveContent(classId, subjectKey, chapterNum, currentContentType);
+      const dbContent = await fetchLiveContent(currentClassId, currentSubjectKey, currentChapterNum, currentContentType);
       document.getElementById('loader').classList.add('hidden');
 
-      if (!dbContent || !dbContent.content) {
+      if (!dbContent || !dbContent.content || (Array.isArray(dbContent.content) && dbContent.content.length === 0)) {
         document.getElementById('page-title').innerText = "Content Unavailable";
         document.getElementById('error-state').classList.remove('hidden');
         return;
       }
 
-      document.getElementById('page-title').innerText = dbContent.title || dbContent.typeName;
+      document.getElementById('page-title').innerText = dbContent.title || dbContent.typeName || "Study Material";
       
       // Route to correct renderer
       if (currentContentType === 'quiz') {
-        quizData = dbContent.content; 
+        quizData = dbContent.content;
+        document.getElementById('quiz-count-subtitle').innerText = `${quizData.length} interactive question${quizData.length > 1 ? 's' : ''} ready for this chapter!`;
         document.getElementById('view-quiz').classList.remove('hidden');
         document.getElementById('quiz-intro').classList.remove('hidden');
       } else if (currentContentType.startsWith('qa_')) {
-        qaDataArray = dbContent.content; // Expecting Array from Engine!
+        qaDataArray = dbContent.content;
         startQAFlashcards();
       } else {
-        document.getElementById('reading-body').innerHTML = dbContent.content;
+        const readingBody = document.getElementById('reading-body');
+        readingBody.innerHTML = dbContent.content;
+        renderMathInContainer(readingBody);
         document.getElementById('view-reading').classList.remove('hidden');
       }
 
@@ -225,12 +326,47 @@
     }
   }
 
-  // --- QA FLASHCARD LOGIC ---
+  // --- QA FLASHCARD & LIST LOGIC ---
   function startQAFlashcards() {
     if(!qaDataArray || qaDataArray.length === 0) return;
     currentQAIndex = 0;
+    document.getElementById('qa-total-label').innerText = `${qaDataArray.length} Question${qaDataArray.length > 1 ? 's' : ''}`;
     renderQAFlashcard();
+    renderQAList();
+    window.setQAMode(currentQAMode);
     document.getElementById('view-qa-flashcard').classList.remove('hidden');
+  }
+
+  window.setQAMode = (mode) => {
+    currentQAMode = mode;
+    const cardBtn = document.getElementById('btn-mode-card');
+    const listBtn = document.getElementById('btn-mode-list');
+    if (mode === 'list') {
+      document.getElementById('qa-card-mode').classList.add('hidden');
+      document.getElementById('qa-list-mode').classList.remove('hidden');
+      listBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky text-white shadow-sm transition";
+      cardBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-dark transition";
+    } else {
+      document.getElementById('qa-list-mode').classList.add('hidden');
+      document.getElementById('qa-card-mode').classList.remove('hidden');
+      cardBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky text-white shadow-sm transition";
+      listBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-dark transition";
+    }
+  };
+
+  function renderQAList() {
+    const listContainer = document.getElementById('qa-list-mode');
+    listContainer.innerHTML = qaDataArray.map((qa, idx) => `
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <div class="flex justify-between items-center mb-3">
+          <span class="text-xs font-extrabold bg-blue-50 text-sky px-3 py-1 rounded-full">Question ${idx + 1}</span>
+          <span class="text-xs font-bold text-slate-400">👨‍🏫 By ${qa.author}</span>
+        </div>
+        <h3 class="font-baloo text-xl font-bold text-dark mb-4">${qa.title}</h3>
+        <div class="pt-4 border-t border-dashed border-slate-100 prose max-w-none text-slate-700">${qa.content}</div>
+      </div>
+    `).join('');
+    renderMathInContainer(listContainer);
   }
 
   function renderQAFlashcard() {
@@ -238,7 +374,9 @@
     document.getElementById('qa-progress').innerText = `Question: ${currentQAIndex + 1} of ${qaDataArray.length}`;
     document.getElementById('qa-author-badge').innerText = `👨‍🏫 By ${qa.author}`;
     document.getElementById('qa-question-text').innerText = qa.title;
-    document.getElementById('qa-answer-text').innerHTML = qa.content;
+    const ansEl = document.getElementById('qa-answer-text');
+    ansEl.innerHTML = qa.content;
+    renderMathInContainer(ansEl);
     
     // Reset view state
     document.getElementById('qa-answer-container').classList.add('hidden');
@@ -262,8 +400,15 @@
   window.startQuiz = () => {
     if(!quizData || quizData.length === 0) return;
     currentQIndex = 0; score = 0;
-    quizData = quizData.sort(() => Math.random() - 0.5);
+    // Unbiased Fisher-Yates shuffle copy
+    const shuffled = [...quizData];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    quizData = shuffled;
     document.getElementById('quiz-intro').classList.add('hidden');
+    document.getElementById('quiz-result').classList.add('hidden');
     document.getElementById('quiz-area').classList.remove('hidden');
     loadQuestion();
   };
@@ -272,16 +417,17 @@
     const q = quizData[currentQIndex];
     document.getElementById('quiz-progress').innerText = `Q: ${currentQIndex + 1} / ${quizData.length}`;
     document.getElementById('quiz-score').innerText = `Score: ${score}`;
-    document.getElementById('quiz-question').innerText = q.q;
+    document.getElementById('quiz-question').innerText = q.q || 'Question';
     
     const optsDiv = document.getElementById('quiz-options');
     optsDiv.innerHTML = '';
     
-    q.options.forEach((opt, idx) => {
+    (q.options || []).forEach((opt, idx) => {
       const btn = document.createElement('button');
+      btn.type = "button";
       btn.className = "w-full text-left p-4 rounded-xl border-2 border-slate-100 font-bold text-slate-600 hover:border-sky hover:bg-blue-50 transition active:scale-95";
       btn.innerText = opt;
-      btn.onclick = () => checkAnswer(idx, q.answer, btn);
+      btn.onclick = () => checkAnswer(idx, Number(q.answer), btn);
       optsDiv.appendChild(btn);
     });
   }
@@ -289,9 +435,24 @@
   function checkAnswer(selected, correct, btnNode) {
     const buttons = document.getElementById('quiz-options').querySelectorAll('button');
     buttons.forEach(b => b.disabled = true);
-    if (selected === correct) { btnNode.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-800'); score++; } 
-    else { btnNode.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-800'); buttons[correct].classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-800'); }
-    setTimeout(() => { currentQIndex++; if (currentQIndex < quizData.length) { loadQuestion(); } else { showResults(); } }, 1200);
+    if (selected === correct) {
+      btnNode.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-800');
+      score++;
+      document.getElementById('quiz-score').innerText = `Score: ${score}`;
+    } else {
+      btnNode.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-800');
+      if (buttons[correct]) {
+        buttons[correct].classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-800');
+      }
+    }
+    setTimeout(() => {
+      currentQIndex++;
+      if (currentQIndex < quizData.length) {
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    }, 1100);
   }
 
   function showResults() {
@@ -304,7 +465,13 @@
   }
 
   window.addEventListener('hashchange', parseURL);
-  parseURL(); 
+  parseURL();
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js');
+    });
+  }
 </script>
 
 </body>

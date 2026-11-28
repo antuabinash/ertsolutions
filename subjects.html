@@ -28,19 +28,23 @@
 
   /* TOOLBAR */
   .subject-toolbar {
-    display: flex; align-items: center; padding: 15px 5%;
+    display: flex; align-items: center; justify-content: space-between; padding: 15px 5%;
     background: var(--white); border-bottom: 1px solid #e8eef5;
     position: sticky; top: 0; z-index: 90; box-shadow: 0 4px 12px rgba(0,0,0,0.03);
   }
-  .back-btn {
-    margin-right: 15px; color: var(--dark);
+  .toolbar-left { display: flex; align-items: center; }
+  .back-btn, .home-btn {
+    color: var(--dark);
     display: flex; align-items: center; justify-content: center;
     width: 40px; height: 40px; border-radius: 50%; background: #f0f4f8; transition: background 0.2s;
-    border: none; cursor: pointer;
+    border: none; cursor: pointer; text-decoration: none;
     user-select: none; -webkit-user-select: none; 
   }
-  .back-btn:hover { background: #e2e8f0; }
-  .subject-title { font-family: 'Baloo 2', cursive; font-size: 1.4rem; font-weight: 700; color: var(--dark); margin: 0;}
+  .back-btn { margin-right: 15px; }
+  .back-btn:hover, .home-btn:hover { background: #e2e8f0; }
+  .toolbar-text { display: flex; flex-direction: column; }
+  .subject-title { font-family: 'Baloo 2', cursive; font-size: 1.35rem; font-weight: 700; color: var(--dark); margin: 0; line-height: 1.2; }
+  .class-subtitle { font-size: 0.75rem; color: var(--sky); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
 
   /* GRID CONTAINER */
   .classes-section { padding: 30px 5% 60px; max-width: 1200px; margin: 0 auto; }
@@ -110,90 +114,86 @@
 <body>
 
   <div class="subject-toolbar">
-    <button type="button" class="back-btn" id="back-btn">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </button>
-    <h2 class="subject-title" id="subject-title">Loading...</h2>
+    <div class="toolbar-left">
+      <a href="index.html" class="back-btn" id="back-btn" aria-label="Back to classes">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <div class="toolbar-text">
+        <h2 class="subject-title" id="subject-title">Loading...</h2>
+        <span class="class-subtitle" id="class-subtitle">Select Subject</span>
+      </div>
+    </div>
+    <a href="index.html" class="home-btn" title="Home">🏠</a>
   </div>
   
   <section class="classes-section">
-    <div class="classes-grid" id="subject-grid">
-      </div>
+    <div class="classes-grid" id="subject-grid"></div>
   </section>
 
 <script>
-  // Smart Back Logic: If history exists pop it, otherwise force load index to stop loops
-  document.getElementById('back-btn').addEventListener('click', function() {
-    if (window.history.length > 1 && document.referrer.includes(window.location.host)) {
-      window.history.back();
-    } else {
-      window.location.replace('index.html');
-    }
-  });
-
   const commonSubjects = {
-    odia: { name: 'Odia', odia: 'ଓଡ଼ିଆ', emoji: '📖', color: 'c3' },
-    math: { name: 'Mathematics', odia: 'ଗଣିତ', emoji: '🔢', color: 'c1' },
-    paribesa: { name: 'Paribesa (EVS)', odia: 'ପରିବେଶ', emoji: '🌍', color: 'c2' },
-    eng: { name: 'English', odia: 'ଇଂରାଜୀ', emoji: '🔤', color: 'c4' },
-    sci: { name: 'Science', odia: 'ବିଜ୍ଞାନ', emoji: '🔬', color: 'c6' },
-    soc: { name: 'Social Science', odia: 'ସାମାଜିକ ବିଜ୍ଞାନ', emoji: '🏛️', color: 'c7' },
-    hindi: { name: 'Hindi', odia: 'ହିନ୍ଦୀ', emoji: '✍️', color: 'c5' },
-    skt: { name: 'Sanskrit', odia: 'ସଂସ୍କୃତ', emoji: '🕉️', color: 'c8' }
+    odia: { key: 'odia', name: 'Odia', odia: 'ଓଡ଼ିଆ', emoji: '📖', color: 'c3' },
+    math: { key: 'math', name: 'Mathematics', odia: 'ଗଣିତ', emoji: '🔢', color: 'c1' },
+    paribesa: { key: 'paribesa', name: 'Paribesa (EVS)', odia: 'ପରିବେଶ', emoji: '🌍', color: 'c2' },
+    eng: { key: 'eng', name: 'English', odia: 'ଇଂରାଜୀ', emoji: '🔤', color: 'c4' },
+    sci: { key: 'sci', name: 'Science', odia: 'ବିଜ୍ଞାନ', emoji: '🔬', color: 'c6' },
+    soc: { key: 'soc', name: 'Social Science', odia: 'ସାମାଜିକ ବିଜ୍ଞାନ', emoji: '🏛️', color: 'c7' },
+    hindi: { key: 'hindi', name: 'Hindi', odia: 'ହିନ୍ଦୀ', emoji: '✍️', color: 'c5' },
+    skt: { key: 'skt', name: 'Sanskrit', odia: 'ସଂସ୍କୃତ', emoji: '🕉️', color: 'c8' }
   };
 
   const classSubjectsMap = {
-    1: [commonSubjects.odia, commonSubjects.math],
-    2: [commonSubjects.odia, commonSubjects.math],
-    3: [commonSubjects.odia, commonSubjects.math, commonSubjects.paribesa, commonSubjects.eng],
-    4: [commonSubjects.odia, commonSubjects.math, commonSubjects.paribesa, commonSubjects.eng],
-    5: [commonSubjects.odia, commonSubjects.math, commonSubjects.paribesa, commonSubjects.eng],
-    6: [commonSubjects.odia, commonSubjects.math, commonSubjects.sci, commonSubjects.soc, commonSubjects.eng, commonSubjects.hindi, commonSubjects.skt],
-    7: [commonSubjects.odia, commonSubjects.math, commonSubjects.sci, commonSubjects.soc, commonSubjects.eng, commonSubjects.hindi, commonSubjects.skt],
-    8: [commonSubjects.odia, commonSubjects.math, commonSubjects.sci, commonSubjects.soc, commonSubjects.eng, commonSubjects.hindi, commonSubjects.skt]
+    '1': [commonSubjects.odia, commonSubjects.math],
+    '2': [commonSubjects.odia, commonSubjects.math],
+    '3': [commonSubjects.odia, commonSubjects.math, commonSubjects.paribesa, commonSubjects.eng],
+    '4': [commonSubjects.odia, commonSubjects.math, commonSubjects.paribesa, commonSubjects.eng],
+    '5': [commonSubjects.odia, commonSubjects.math, commonSubjects.paribesa, commonSubjects.eng],
+    '6': [commonSubjects.odia, commonSubjects.math, commonSubjects.sci, commonSubjects.soc, commonSubjects.eng, commonSubjects.hindi, commonSubjects.skt],
+    '7': [commonSubjects.odia, commonSubjects.math, commonSubjects.sci, commonSubjects.soc, commonSubjects.eng, commonSubjects.hindi, commonSubjects.skt],
+    '8': [commonSubjects.odia, commonSubjects.math, commonSubjects.sci, commonSubjects.soc, commonSubjects.eng, commonSubjects.hindi, commonSubjects.skt]
   };
 
   const classNamesOdia = {
-    1: "ପ୍ରଥମ ଶ୍ରେଣୀ", 2: "ଦ୍ୱିତୀୟ ଶ୍ରେଣୀ", 3: "ତୃତୀୟ ଶ୍ରେଣୀ", 4: "ଚତୁର୍ଥ ଶ୍ରେଣୀ",
-    5: "ପଞ୍ଚମ ଶ୍ରେଣୀ", 6: "ଷଷ୍ଠ ଶ୍ରେଣୀ", 7: "ସପ୍ତମ ଶ୍ରେଣୀ", 8: "ଅଷ୍ଟମ ଶ୍ରେଣୀ"
+    '1': "ପ୍ରଥମ ଶ୍ରେଣୀ", '2': "ଦ୍ୱିତୀୟ ଶ୍ରେଣୀ", '3': "ତୃତୀୟ ଶ୍ରେଣୀ", '4': "ଚତୁର୍ଥ ଶ୍ରେଣୀ",
+    '5': "ପଞ୍ଚମ ଶ୍ରେଣୀ", '6': "ଷଷ୍ଠ ଶ୍ରେଣୀ", '7': "ସପ୍ତମ ଶ୍ରେଣୀ", '8': "ଅଷ୍ଟମ ଶ୍ରେଣୀ"
   };
 
-  const hash = window.location.hash; 
-  let classId = 1; 
-  if (hash.includes('#class=')) {
-    classId = hash.replace('#class=', '');
+  function renderSubjects() {
+    const hashString = window.location.hash.substring(1);
+    const urlParams = new URLSearchParams(hashString);
+    let classId = urlParams.get('class') || '1';
+    if (!classSubjectsMap[classId]) classId = '1';
+
+    document.getElementById('subject-title').innerText = classNamesOdia[classId];
+    document.getElementById('class-subtitle').innerText = `Class ${classId} • Select Subject`;
+
+    const subjectGrid = document.getElementById('subject-grid');
+    subjectGrid.innerHTML = '';
+    const classSubjects = classSubjectsMap[classId] || [];
+    
+    classSubjects.forEach((sub, index) => {
+      const delay = index * 0.05;
+      const subHTML = `
+        <a href="chapters.html#class=${classId}&subject=${sub.key}" class="class-card ${sub.color}" style="animation-delay: ${delay}s">
+          <div class="cc-top">
+            <div class="cc-emoji">${sub.emoji}</div>
+            <div class="cc-class">${sub.name}</div>
+            <div class="cc-odia">${sub.odia}</div>
+          </div>
+          <div class="cc-bottom">
+            <span>Open</span>
+            <span class="cc-arrow">→</span>
+          </div>
+        </a>
+      `;
+      subjectGrid.insertAdjacentHTML('beforeend', subHTML);
+    });
   }
 
-  document.getElementById('subject-title').innerText = classNamesOdia[classId];
-
-  const subjectGrid = document.getElementById('subject-grid');
-  const classSubjects = classSubjectsMap[classId] || [];
-  
-  classSubjects.forEach((sub, index) => {
-    const delay = index * 0.05;
-    
-    let subKey = 'odia'; 
-    for(let key in commonSubjects) {
-      if(commonSubjects[key].name === sub.name) subKey = key;
-    }
-
-    const subHTML = `
-      <a href="chapters.html#class=${classId}&subject=${subKey}" class="class-card ${sub.color}" style="animation-delay: ${delay}s">
-        <div class="cc-top">
-          <div class="cc-emoji">${sub.emoji}</div>
-          <div class="cc-class">${sub.name}</div>
-          <div class="cc-odia">${sub.odia}</div>
-        </div>
-        <div class="cc-bottom">
-          <span>Open</span>
-          <span class="cc-arrow">→</span>
-        </div>
-      </a>
-    `;
-    subjectGrid.insertAdjacentHTML('beforeend', subHTML);
-  });
+  window.addEventListener('hashchange', renderSubjects);
+  renderSubjects();
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {

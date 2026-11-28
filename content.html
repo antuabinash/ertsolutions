@@ -4,77 +4,142 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Content Menu – ERT Odisha</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>tailwind.config = { theme: { extend: { colors: { sky: '#3A86FF', sun: '#FFBE0B', dark: '#1A1A2E', bg: '#F0F7FF'}, fontFamily: { baloo: ['"Baloo 2"', 'cursive'], nunito: ['Nunito', 'sans-serif']}}}}</script>
 <style>
   body { font-family: 'Nunito', sans-serif; background-color: #F0F7FF; -webkit-tap-highlight-color: transparent;}
-  .nav-bar { background: white; padding: 15px 5%; display: flex; align-items: center; gap: 15px; position: sticky; top: 0; z-index: 50; box-shadow: 0 4px 12px rgba(58,134,255,0.05); }
-  .back-btn { width: 40px; height: 40px; background: #f8fafc; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: #1A1A2E; cursor: pointer; border: 1px solid #e2e8f0; transition: all 0.2s; text-decoration: none;}
-  .back-btn:active { background: #e2e8f0; transform: scale(0.95); }
-  .menu-card { transition: transform 0.2s, box-shadow 0.2s; display: flex; align-items: center; gap: 20px; padding: 20px; border-radius: 24px; text-decoration: none; border: 1px solid rgba(255,255,255,0.5); }
+  .nav-bar { background: white; padding: 15px 5%; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; box-shadow: 0 4px 12px rgba(58,134,255,0.05); }
+  .back-btn { width: 40px; height: 40px; background: #f8fafc; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: #1A1A2E; cursor: pointer; border: 1px solid #e2e8f0; transition: all 0.2s; text-decoration: none;}
+  .back-btn:hover { background: #e2e8f0; }
+  .back-btn:active { transform: scale(0.95); }
+  .menu-card { transition: transform 0.2s, box-shadow 0.2s; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px; border-radius: 24px; text-decoration: none; border: 1px solid rgba(255,255,255,0.6); position: relative; }
+  .menu-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(58,134,255,0.12); }
   .menu-card:active { transform: scale(0.98); }
 </style>
 </head>
 <body class="text-slate-700">
 
   <nav class="nav-bar">
-    <a href="#" onclick="window.history.back(); return false;" class="back-btn">❮</a>
-    <div>
-      <h1 class="font-baloo text-xl font-bold text-dark leading-tight" id="page-title">Loading...</h1>
-      <p class="text-xs font-bold text-sky uppercase tracking-widest" id="page-subtitle">...</p>
+    <div class="flex items-center gap-4">
+      <a href="chapters.html" id="back-btn" class="back-btn" aria-label="Back to chapters">❮</a>
+      <div>
+        <h1 class="font-baloo text-xl font-bold text-dark leading-tight" id="page-title">Loading...</h1>
+        <p class="text-xs font-bold text-sky uppercase tracking-widest" id="page-subtitle">...</p>
+      </div>
     </div>
+    <a href="index.html" class="back-btn" title="Home">🏠</a>
   </nav>
 
   <main class="max-w-4xl mx-auto px-5 py-8">
-    <h2 class="font-baloo text-2xl font-bold text-dark mb-6">Select Content Type</h2>
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="font-baloo text-2xl font-bold text-dark">Select Content Type</h2>
+      <span id="availability-status" class="text-xs font-bold text-slate-400">Checking available items...</span>
+    </div>
     
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <a href="#" id="link-notes" class="menu-card bg-gradient-to-br from-[#FFF3CC] to-[#FFE680] shadow-sm">
-        <div class="text-5xl">📓</div><div><h3 class="font-bold text-yellow-900 text-lg">Notes</h3><p class="text-yellow-800 text-sm opacity-80">ପାଠ୍ୟ ଟିପ୍ପଣୀ</p></div>
+        <div class="flex items-center gap-4">
+          <div class="text-5xl">📓</div>
+          <div><h3 class="font-bold text-yellow-900 text-lg">Notes</h3><p class="text-yellow-800 text-sm opacity-80">ପାଠ୍ୟ ଟିପ୍ପଣୀ</p></div>
+        </div>
+        <span id="badge-notes" class="hidden text-xs font-extrabold px-2.5 py-1 rounded-full bg-white/80 text-yellow-900 shadow-sm"></span>
       </a>
       <a href="#" id="link-lesson" class="menu-card bg-gradient-to-br from-[#D4F5EC] to-[#A8EDD9] shadow-sm">
-        <div class="text-5xl">📋</div><div><h3 class="font-bold text-emerald-900 text-lg">Lesson Plan</h3><p class="text-emerald-800 text-sm opacity-80">ପାଠ ଯୋଜନା (1-10)</p></div>
+        <div class="flex items-center gap-4">
+          <div class="text-5xl">📋</div>
+          <div><h3 class="font-bold text-emerald-900 text-lg">Lesson Plan</h3><p class="text-emerald-800 text-sm opacity-80">ପାଠ ଯୋଜନା (1-10)</p></div>
+        </div>
+        <span id="badge-lesson_menu" class="hidden text-xs font-extrabold px-2.5 py-1 rounded-full bg-white/80 text-emerald-900 shadow-sm"></span>
       </a>
       <a href="#" id="link-innovative" class="menu-card bg-gradient-to-br from-[#FFE0F0] to-[#FFBBDD] shadow-sm">
-        <div class="text-5xl">💡</div><div><h3 class="font-bold text-pink-900 text-lg">Innovative Practices</h3><p class="text-pink-800 text-sm opacity-80">ନୂତନ ପ୍ରୟାସ</p></div>
+        <div class="flex items-center gap-4">
+          <div class="text-5xl">💡</div>
+          <div><h3 class="font-bold text-pink-900 text-lg">Innovative Practices</h3><p class="text-pink-800 text-sm opacity-80">ନୂତନ ପ୍ରୟାସ</p></div>
+        </div>
+        <span id="badge-innovative" class="hidden text-xs font-extrabold px-2.5 py-1 rounded-full bg-white/80 text-pink-900 shadow-sm"></span>
       </a>
       <a href="#" id="link-tlm" class="menu-card bg-gradient-to-br from-[#FFE4E4] to-[#FFBBBB] shadow-sm">
-        <div class="text-5xl">🧩</div><div><h3 class="font-bold text-red-900 text-lg">TLM</h3><p class="text-red-800 text-sm opacity-80">ଶିକ୍ଷଣ ସାମଗ୍ରୀ</p></div>
+        <div class="flex items-center gap-4">
+          <div class="text-5xl">🧩</div>
+          <div><h3 class="font-bold text-red-900 text-lg">TLM</h3><p class="text-red-800 text-sm opacity-80">ଶିକ୍ଷଣ ସାମଗ୍ରୀ</p></div>
+        </div>
+        <span id="badge-tlm" class="hidden text-xs font-extrabold px-2.5 py-1 rounded-full bg-white/80 text-red-900 shadow-sm"></span>
       </a>
       <a href="#" id="link-qa" class="menu-card bg-gradient-to-br from-[#D6EAFF] to-[#AACEFF] shadow-sm">
-        <div class="text-5xl">💬</div><div><h3 class="font-bold text-blue-900 text-lg">Question & Answer</h3><p class="text-blue-800 text-sm opacity-80">ପ୍ରଶ୍ନ ଉତ୍ତର</p></div>
+        <div class="flex items-center gap-4">
+          <div class="text-5xl">💬</div>
+          <div><h3 class="font-bold text-blue-900 text-lg">Question & Answer</h3><p class="text-blue-800 text-sm opacity-80">ପ୍ରଶ୍ନ ଉତ୍ତର</p></div>
+        </div>
+        <span id="badge-qa" class="hidden text-xs font-extrabold px-2.5 py-1 rounded-full bg-white/80 text-blue-900 shadow-sm"></span>
       </a>
       <a href="#" id="link-quiz" class="menu-card bg-gradient-to-br from-[#EDE0FF] to-[#D4BAFF] shadow-sm sm:col-span-2">
-        <div class="text-5xl">🕹️</div><div><h3 class="font-bold text-purple-900 text-lg">Interactive Quiz</h3><p class="text-purple-800 text-sm opacity-80">ଖେଳ ମାଧ୍ୟମରେ ପ୍ରଶ୍ନୋତ୍ତର</p></div>
+        <div class="flex items-center gap-4">
+          <div class="text-5xl">🕹️</div>
+          <div><h3 class="font-bold text-purple-900 text-lg">Interactive Quiz</h3><p class="text-purple-800 text-sm opacity-80">ଖେଳ ମାଧ୍ୟମରେ ପ୍ରଶ୍ନୋତ୍ତର</p></div>
+        </div>
+        <span id="badge-quiz" class="hidden text-xs font-extrabold px-3 py-1 rounded-full bg-white/80 text-purple-900 shadow-sm"></span>
       </a>
     </div>
   </main>
 
-<script>
+<script type="module">
+  import { getChapterContentCounts } from './firebase-engine.js';
+
   const subjectNames = { odia: 'Odia (ଓଡ଼ିଆ)', math: 'Math (ଗଣିତ)', paribesa: 'EVS (ପରିବେଶ)', eng: 'English (ଇଂରାଜୀ)', sci: 'Science (ବିଜ୍ଞାନ)', soc: 'Social Sci (ସାମାଜିକ ବିଜ୍ଞାନ)', hindi: 'Hindi (ହିନ୍ଦୀ)', skt: 'Sanskrit (ସଂସ୍କୃତ)' };
 
-  function parseURL() {
+  async function parseURL() {
     const hashString = window.location.hash.substring(1);
     const urlParams = new URLSearchParams(hashString);
     const classId = urlParams.get('class') || '1';
     const subjectKey = urlParams.get('subject') || 'odia';
     const chapterNum = urlParams.get('chapter') || '01';
 
+    document.getElementById('back-btn').href = `chapters.html#class=${classId}&subject=${subjectKey}`;
     document.getElementById('page-title').innerText = `Chapter ${chapterNum}`;
     document.getElementById('page-subtitle').innerText = `Class ${classId} • ${subjectNames[subjectKey] || subjectKey}`;
 
     const baseHref = `viewer.html#class=${classId}&subject=${subjectKey}&chapter=${chapterNum}&type=`;
     document.getElementById('link-notes').href = baseHref + 'notes';
-    document.getElementById('link-lesson').href = baseHref + 'lesson_menu'; // Changed to open the Lesson Sub-Menu!
-    document.getElementById('link-innovative').href = baseHref + 'innovative'; // New Tile
+    document.getElementById('link-lesson').href = baseHref + 'lesson_menu';
+    document.getElementById('link-innovative').href = baseHref + 'innovative';
     document.getElementById('link-tlm').href = baseHref + 'tlm';
     document.getElementById('link-qa').href = baseHref + 'qa';
     document.getElementById('link-quiz').href = baseHref + 'quiz';
+
+    try {
+      const counts = await getChapterContentCounts(classId, subjectKey, chapterNum);
+      const keys = ['notes', 'lesson_menu', 'innovative', 'tlm', 'qa', 'quiz'];
+      let total = 0;
+      keys.forEach(k => {
+        const badge = document.getElementById('badge-' + k);
+        if (!badge) return;
+        const c = counts[k] || 0;
+        total += c;
+        if (c > 0) {
+          badge.innerText = k === 'quiz' ? `${c} Qs` : `${c} ✓`;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      });
+      document.getElementById('availability-status').innerText = total > 0 ? `${total} live item${total > 1 ? 's' : ''} in this chapter` : 'No items published in this chapter yet';
+    } catch (e) {
+      document.getElementById('availability-status').innerText = '';
+    }
   }
 
   window.addEventListener('hashchange', parseURL);
-  parseURL(); 
+  parseURL();
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js');
+    });
+  }
 </script>
 
 </body>

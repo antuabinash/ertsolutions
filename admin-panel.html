@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin Panel – ERT Odisha</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>tailwind.config = { theme: { extend: { colors: { sky: '#3A86FF', sun: '#FFBE0B', dark: '#1A1A2E', bg: '#F0F7FF', emerald: '#06D6A0', rose: '#FF6B6B'}, fontFamily: { baloo: ['"Baloo 2"', 'cursive'], nunito: ['Nunito', 'sans-serif']}}}}</script>
@@ -17,6 +20,15 @@
   .ql-toolbar { background: #f8fafc; border-radius: 8px 8px 0 0; }
   ::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-track { background: #f1f1f1; } ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
   .tab-btn.active { background: #1A1A2E; color: white; border-color: #1A1A2E;}
+
+  /* Restore Rich Typography inside Modal Preview */
+  .prose h1 { font-family: 'Baloo 2', cursive; font-size: 1.65rem; font-weight: 800; color: #1A1A2E; margin: 0.8em 0 0.4em; }
+  .prose h2 { font-family: 'Baloo 2', cursive; font-size: 1.4rem; font-weight: 700; color: #1A1A2E; margin: 0.7em 0 0.35em; }
+  .prose h3 { font-family: 'Baloo 2', cursive; font-size: 1.15rem; font-weight: 700; color: #1e293b; margin: 0.6em 0 0.3em; }
+  .prose p { font-size: 1.05rem; line-height: 1.75; color: #334155; margin-bottom: 0.85em; white-space: pre-line; }
+  .prose ul { padding-left: 1.5rem; margin-bottom: 0.85em; list-style-type: disc; }
+  .prose ol { padding-left: 1.5rem; margin-bottom: 0.85em; list-style-type: decimal; }
+  .prose img { max-width: 100%; border-radius: 12px; margin: 0.85em 0; }
 </style>
 </head>
 <body class="text-slate-700">
@@ -35,23 +47,26 @@
         <input type="password" id="admin-password" placeholder="Admin Password" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 outline-none text-center">
         <button type="submit" id="login-btn" class="w-full bg-sky text-white font-bold py-3 rounded-xl hover:bg-blue-600 transition shadow-lg">Access Secure DB</button>
       </form>
+      <div class="mt-6 pt-4 border-t border-slate-100">
+        <a href="index.html" class="text-xs font-bold text-slate-400 hover:text-sky">❮ Back to Student Home</a>
+      </div>
     </div>
   </div>
 
   <div id="dashboard" class="hidden min-h-screen flex flex-col">
     <header class="bg-white shadow-sm sticky top-0 z-40">
       <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-        <div class="flex items-center gap-2">
+        <a href="index.html" class="flex items-center gap-2 text-decoration-none" title="Back to Home">
           <div class="w-10 h-10 bg-dark text-white rounded-lg flex items-center justify-center text-xl">🛡️</div>
           <span class="font-baloo text-xl font-bold text-dark hidden md:block">ERT <span class="text-sky">Odisha</span> Admin</span>
-        </div>
+        </a>
         
         <div class="flex gap-2 bg-slate-100 p-1 rounded-xl">
-          <button onclick="switchTab('tab-pending')" id="btn-tab-pending" class="tab-btn active px-4 py-1.5 rounded-lg text-sm font-bold text-slate-500 transition">Pending <span id="badge-pending" class="bg-orange-500 text-white px-1.5 py-0.5 rounded text-xs ml-1">0</span></button>
-          <button onclick="switchTab('tab-live')" id="btn-tab-live" class="tab-btn px-4 py-1.5 rounded-lg text-sm font-bold text-slate-500 transition">Live Content</button>
+          <button type="button" onclick="switchTab('tab-pending')" id="btn-tab-pending" class="tab-btn active px-4 py-1.5 rounded-lg text-sm font-bold text-slate-500 transition">Pending <span id="badge-pending" class="bg-orange-500 text-white px-1.5 py-0.5 rounded text-xs ml-1">0</span></button>
+          <button type="button" onclick="switchTab('tab-live')" id="btn-tab-live" class="tab-btn px-4 py-1.5 rounded-lg text-sm font-bold text-slate-500 transition">Live Content</button>
         </div>
 
-        <button onclick="logout()" class="text-sm font-bold text-slate-500 hover:text-rose">Logout</button>
+        <button type="button" onclick="logout()" class="text-sm font-bold text-slate-500 hover:text-rose">Logout</button>
       </div>
     </header>
 
@@ -71,7 +86,7 @@
         <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
           <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50">
             <h2 class="font-baloo text-xl font-bold text-dark">Awaiting Approval</h2>
-            <button onclick="fetchData()" class="text-sky font-bold text-sm bg-blue-50 px-4 py-2 rounded-lg hover:bg-blue-100">🔄 Refresh</button>
+            <button type="button" onclick="fetchData()" class="text-sky font-bold text-sm bg-blue-50 px-4 py-2 rounded-lg hover:bg-blue-100">🔄 Refresh</button>
           </div>
           <div class="divide-y border-slate-100" id="pending-list"></div>
         </div>
@@ -82,19 +97,19 @@
           <div class="p-6 border-b border-slate-100 bg-slate-50">
             <div class="flex justify-between items-center mb-4">
               <h2 class="font-baloo text-xl font-bold text-dark">Live Database Manager</h2>
-              <button onclick="fetchData()" class="text-sky font-bold text-sm bg-blue-50 px-4 py-2 rounded-lg hover:bg-blue-100">🔄 Refresh DB</button>
+              <button type="button" onclick="fetchData()" class="text-sky font-bold text-sm bg-blue-50 px-4 py-2 rounded-lg hover:bg-blue-100">🔄 Refresh DB</button>
             </div>
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-              <input type="text" id="filter-search" placeholder="Search title..." class="col-span-2 md:col-span-1 px-3 py-2 rounded-lg border outline-none text-sm font-bold" onkeyup="applyLiveFilter()">
+              <input type="text" id="filter-search" placeholder="Search title or author..." class="col-span-2 md:col-span-1 px-3 py-2 rounded-lg border outline-none text-sm font-bold" oninput="applyLiveFilter()">
               <select id="filter-teacher" class="px-3 py-2 rounded-lg border outline-none text-sm font-bold text-slate-600" onchange="applyLiveFilter()"><option value="ALL">All Teachers</option></select>
               <select id="filter-class" class="px-3 py-2 rounded-lg border outline-none text-sm font-bold text-slate-600" onchange="applyLiveFilter()"><option value="ALL">All Classes</option>
                 <option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option><option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option>
               </select>
               <select id="filter-subject" class="px-3 py-2 rounded-lg border outline-none text-sm font-bold text-slate-600" onchange="applyLiveFilter()"><option value="ALL">All Subjects</option>
-                <option value="odia">Odia</option><option value="math">Maths</option><option value="eng">English</option><option value="sci">Science</option><option value="soc">Social</option><option value="paribesa">EVS</option>
+                <option value="odia">Odia</option><option value="math">Mathematics</option><option value="eng">English</option><option value="sci">Science</option><option value="soc">Social Science</option><option value="paribesa">Paribesa (EVS)</option><option value="hindi">Hindi</option><option value="skt">Sanskrit</option>
               </select>
               <select id="filter-chapter" class="px-3 py-2 rounded-lg border outline-none text-sm font-bold text-slate-600" onchange="applyLiveFilter()"><option value="ALL">All Chapters</option>
-                <option value="01">Ch 1</option><option value="02">Ch 2</option><option value="03">Ch 3</option><option value="04">Ch 4</option><option value="05">Ch 5</option><option value="06">Ch 6</option><option value="07">Ch 7</option>
+                <option value="01">Ch 1</option><option value="02">Ch 2</option><option value="03">Ch 3</option><option value="04">Ch 4</option><option value="05">Ch 5</option><option value="06">Ch 6</option><option value="07">Ch 7</option><option value="08">Ch 8</option><option value="09">Ch 9</option><option value="10">Ch 10</option>
               </select>
               <select id="filter-type" class="px-3 py-2 rounded-lg border outline-none text-sm font-bold text-slate-600" onchange="applyLiveFilter()"><option value="ALL">All Content</option>
                 <option value="notes">Notes</option>
@@ -116,7 +131,7 @@
           <h3 class="font-baloo text-xl font-bold text-dark" id="modal-header-title">Review Content</h3>
           <span id="modal-badge-status" class="px-2 py-0.5 rounded text-xs font-bold text-white uppercase"></span>
         </div>
-        <button onclick="closeModal()" class="text-2xl text-slate-400">&times;</button>
+        <button type="button" onclick="closeModal()" class="text-2xl text-slate-400 hover:text-dark">&times;</button>
       </div>
       
       <div class="p-6 overflow-y-auto flex-1">
@@ -124,12 +139,11 @@
           <div class="w-full mr-4">
             <div class="inline-flex items-center gap-2 bg-blue-50 text-sky px-3 py-1.5 rounded-lg text-sm font-bold mb-2 border border-blue-100">👨‍🏫 By: <span id="modal-author">Teacher</span></div>
             
-            <!-- NEW: DYNAMIC TITLE / EDIT TITLE -->
             <h2 class="text-2xl font-bold text-dark border-b border-slate-100 pb-2" id="modal-title-view">Title</h2>
             <input type="text" id="modal-title-edit" class="hidden w-full text-xl font-bold text-dark p-3 border-2 border-sky rounded-xl outline-none mb-2 shadow-sm" placeholder="Edit Title / Question">
             
           </div>
-          <button id="btn-view-student" onclick="openStudentView()" class="hidden bg-slate-800 text-white px-4 py-2 rounded-lg text-sm font-bold shadow hover:bg-slate-700 whitespace-nowrap">🎓 View as Student</button>
+          <button type="button" id="btn-view-student" onclick="openStudentView()" class="hidden bg-slate-800 text-white px-4 py-2 rounded-lg text-sm font-bold shadow hover:bg-slate-700 whitespace-nowrap">🎓 View as Student</button>
         </div>
         
         <div class="bg-slate-50 p-6 rounded-xl border border-slate-100">
@@ -139,13 +153,13 @@
             <!-- HTML EDITOR -->
             <div id="admin-quill-wrapper" class="hidden"><div id="admin-quill" class="bg-white"></div></div>
             
-            <!-- NEW CLEAN QUIZ EDITOR UI -->
+            <!-- CLEAN QUIZ EDITOR UI -->
             <div id="admin-quiz-wrapper" class="hidden space-y-3 bg-white p-6 rounded-xl border border-slate-200">
               <label class="font-bold text-xs text-slate-500 uppercase tracking-wider">Quiz Question</label>
               <textarea id="edit-quiz-q" class="w-full p-3 rounded-xl border outline-none bg-slate-50 mb-2"></textarea>
               
               <label class="font-bold text-xs text-slate-500 uppercase tracking-wider">Options</label>
-              <div class="grid grid-cols-2 gap-3 mb-2">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-2">
                 <input id="edit-quiz-opt0" class="w-full p-3 rounded-xl border outline-none bg-slate-50" placeholder="Option A">
                 <input id="edit-quiz-opt1" class="w-full p-3 rounded-xl border outline-none bg-slate-50" placeholder="Option B">
                 <input id="edit-quiz-opt2" class="w-full p-3 rounded-xl border outline-none bg-slate-50" placeholder="Option C">
@@ -164,19 +178,42 @@
         </div>
       </div>
       
-      <div id="modal-footer" class="px-6 py-4 border-t flex justify-end gap-3 bg-slate-50 rounded-b-2xl"></div>
+      <div id="modal-footer" class="px-6 py-4 border-t flex flex-wrap justify-end gap-3 bg-slate-50 rounded-b-2xl"></div>
     </div>
   </div>
 
   <div id="toast" class="fixed bottom-5 right-5 text-white px-6 py-3 rounded-lg shadow-2xl font-bold transform translate-y-20 opacity-0 transition-all duration-300 z-50"></div>
 
 <script type="module">
-  import { getPendingContent, getLiveContentAll, approveContent, rejectContent, deleteLiveContent, updateLiveContent, loginUser, logoutUser, getAdminStats, auth } from './firebase-engine.js';
+  import { getPendingContent, getLiveContentAll, approveContent, rejectContent, updatePendingContent, deleteLiveContent, updateLiveContent, loginUser, logoutUser, getAdminStats, auth } from './firebase-engine.js';
   import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
   let pendingData = []; let liveData = [];
   let currentItem = null; let currentMode = 'pending';
   let adminQuill = null;
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.innerText = str || '';
+    return div.innerHTML;
+  }
+
+  function renderQuizPreview(quizArr) {
+    if (!Array.isArray(quizArr) || quizArr.length === 0) return '<p class="text-slate-400">Empty quiz data</p>';
+    const labels = ['A', 'B', 'C', 'D'];
+    return quizArr.map((qItem, qIdx) => `
+      <div class="bg-white p-5 rounded-xl border border-slate-200 mb-3">
+        <p class="font-bold text-dark text-lg mb-3">Q${qIdx + 1}: ${escapeHtml(qItem.q)}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          ${(qItem.options || []).map((opt, oIdx) => `
+            <div class="px-3.5 py-2 rounded-lg border text-sm font-bold ${Number(qItem.answer) === oIdx ? 'bg-emerald-50 border-emerald-400 text-emerald-800' : 'bg-slate-50 border-slate-200 text-slate-600'}">
+              ${labels[oIdx] || (oIdx + 1)}. ${escapeHtml(opt)} ${Number(qItem.answer) === oIdx ? ' ✓' : ''}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
 
   onAuthStateChanged(auth, (user) => {
     document.getElementById('auth-loader').classList.add('hidden');
@@ -222,9 +259,16 @@
     document.getElementById('badge-pending').innerText = stats.pending;
 
     const filter = document.getElementById('filter-teacher');
+    const prevTeacher = filter.value || 'ALL';
     filter.innerHTML = '<option value="ALL">All Teachers</option>';
-    const uniqueTeachers = [...new Set(liveData.map(item => item.author))];
-    uniqueTeachers.forEach(t => filter.innerHTML += `<option value="${t}">${t}</option>`);
+    const uniqueTeachers = [...new Set(liveData.map(item => item.author).filter(Boolean))];
+    uniqueTeachers.forEach(t => {
+      const opt = document.createElement('option');
+      opt.value = t;
+      opt.innerText = t;
+      filter.appendChild(opt);
+    });
+    if (uniqueTeachers.includes(prevTeacher)) filter.value = prevTeacher;
 
     renderPending();
     window.applyLiveFilter();
@@ -237,25 +281,36 @@
     pendingData.forEach((item, index) => {
       const slNo = index + 1;
       list.innerHTML += `
-        <div class="p-6 hover:bg-slate-50 flex justify-between items-center gap-4">
+        <div class="p-6 hover:bg-slate-50 flex flex-wrap justify-between items-center gap-4">
           <div class="flex items-start gap-4">
             <div class="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-orange-100 text-orange-600 font-bold text-sm">${slNo}</div>
             <div>
-              <div class="flex gap-2 items-center mb-1">
+              <div class="flex flex-wrap gap-2 items-center mb-1">
                 <span class="px-2 py-0.5 rounded text-xs font-bold bg-orange-100 text-orange-600 uppercase">Reviewing</span>
-                <span class="text-xs font-bold text-slate-400 bg-slate-100 px-2 py-1 rounded">Class ${item.class} • ${item.subject} • ${item.typeName}</span>
+                <span class="text-xs font-bold text-slate-400 bg-slate-100 px-2 py-1 rounded">Class ${escapeHtml(item.class)} • ${escapeHtml(item.subject)} • Ch ${escapeHtml(item.chapter)} • ${escapeHtml(item.typeName)}</span>
               </div>
-              <h3 class="font-bold text-lg text-dark">${item.title}</h3>
-              <p class="text-sm font-bold text-slate-500">👨‍🏫 By ${item.author}</p>
+              <h3 class="font-bold text-lg text-dark">${escapeHtml(item.title)}</h3>
+              <p class="text-sm font-bold text-slate-500">👨‍🏫 By ${escapeHtml(item.author)}</p>
             </div>
           </div>
-          <button onclick="openModal('${item.id}', 'pending')" class="px-6 py-2 bg-sky text-white font-bold rounded-xl shadow-md hover:bg-blue-600 transition">Review</button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="quickApprove('${item.id}')" class="px-4 py-2 bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold rounded-xl hover:bg-emerald-100 transition text-sm">✅ Quick Approve</button>
+            <button type="button" onclick="openModal('${item.id}', 'pending')" class="px-5 py-2 bg-sky text-white font-bold rounded-xl shadow-md hover:bg-blue-600 transition text-sm">Review / Edit</button>
+          </div>
         </div>`;
     });
   }
 
+  window.quickApprove = async (id) => {
+    const item = pendingData.find(i => i.id === id);
+    if (!item) return;
+    await approveContent(item);
+    window.fetchData();
+    showToast("✅ Approved & Pushed Live!", "bg-emerald-500");
+  };
+
   window.applyLiveFilter = () => {
-    const sSearch = document.getElementById('filter-search').value.toLowerCase();
+    const sSearch = (document.getElementById('filter-search').value || '').toLowerCase();
     const sTeacher = document.getElementById('filter-teacher').value;
     const sClass = document.getElementById('filter-class').value;
     const sSub = document.getElementById('filter-subject').value;
@@ -263,16 +318,18 @@
     const sType = document.getElementById('filter-type').value;
 
     const filteredData = liveData.filter(i => {
-      const matchSearch = i.title.toLowerCase().includes(sSearch) || i.author.toLowerCase().includes(sSearch);
+      const titleStr = (i.title || '').toLowerCase();
+      const authorStr = (i.author || '').toLowerCase();
+      const matchSearch = titleStr.includes(sSearch) || authorStr.includes(sSearch);
       return matchSearch && 
             (sTeacher === "ALL" || i.author === sTeacher) &&
-            (sClass === "ALL" || i.class == sClass) &&
+            (sClass === "ALL" || String(i.class) === String(sClass)) &&
             (sSub === "ALL" || i.subject === sSub) &&
-            (sChap === "ALL" || i.chapter === sChap) &&
+            (sChap === "ALL" || String(i.chapter) === String(sChap)) &&
             (sType === "ALL" || i.type === sType);
     });
     renderLive(filteredData);
-  }
+  };
 
   function renderLive(data) {
     const list = document.getElementById('live-list');
@@ -287,13 +344,13 @@
             <div>
               <div class="flex gap-2 items-center mb-1">
                 <span class="px-2 py-0.5 rounded text-xs font-bold bg-emerald-100 text-emerald-700 uppercase">Live</span>
-                <span class="text-xs font-bold text-slate-400 bg-slate-100 px-2 py-1 rounded">Class ${item.class} • ${item.subject} • Ch ${item.chapter}</span>
+                <span class="text-xs font-bold text-slate-400 bg-slate-100 px-2 py-1 rounded">Class ${escapeHtml(item.class)} • ${escapeHtml(item.subject)} • Ch ${escapeHtml(item.chapter)}</span>
               </div>
-              <h3 class="font-bold text-lg text-dark">${item.title} <span class="text-sm font-normal text-slate-400">(${item.typeName})</span></h3>
-              <p class="text-sm font-bold text-slate-500">👨‍🏫 ${item.author}</p>
+              <h3 class="font-bold text-lg text-dark">${escapeHtml(item.title)} <span class="text-sm font-normal text-slate-400">(${escapeHtml(item.typeName)})</span></h3>
+              <p class="text-sm font-bold text-slate-500">👨‍🏫 ${escapeHtml(item.author)}</p>
             </div>
           </div>
-          <button onclick="openModal('${item.id}', 'live')" class="px-5 py-2 border border-slate-300 text-slate-600 font-bold rounded-xl shadow-sm hover:bg-slate-100 transition">Manage</button>
+          <button type="button" onclick="openModal('${item.id}', 'live')" class="px-5 py-2 border border-slate-300 text-slate-600 font-bold rounded-xl shadow-sm hover:bg-slate-100 transition">Manage</button>
         </div>`;
     });
   }
@@ -301,9 +358,10 @@
   window.openModal = (id, mode) => {
     currentMode = mode;
     currentItem = mode === 'pending' ? pendingData.find(i => i.id === id) : liveData.find(i => i.id === id);
+    if (!currentItem) return;
     
-    document.getElementById('modal-title-view').innerText = currentItem.title;
-    document.getElementById('modal-author').innerText = currentItem.author;
+    document.getElementById('modal-title-view').innerText = currentItem.title || 'Untitled';
+    document.getElementById('modal-author').innerText = currentItem.author || 'Teacher';
     
     const badge = document.getElementById('modal-badge-status');
     if(mode === 'pending') { badge.className = "px-2 py-0.5 rounded text-xs font-bold text-white uppercase bg-orange-500"; badge.innerText = "Pending Approval"; }
@@ -313,9 +371,9 @@
     if(mode === 'live') { btnStudent.classList.remove('hidden'); } else { btnStudent.classList.add('hidden'); }
 
     if (currentItem.type === 'quiz') {
-      document.getElementById('modal-content-view').innerHTML = `<pre class="text-xs bg-slate-800 text-green-400 p-4 rounded-lg overflow-x-auto">${JSON.stringify(currentItem.content, null, 2)}</pre>`;
+      document.getElementById('modal-content-view').innerHTML = renderQuizPreview(currentItem.content);
     } else {
-      document.getElementById('modal-content-view').innerHTML = currentItem.content;
+      document.getElementById('modal-content-view').innerHTML = currentItem.content || '';
     }
     
     // Reset view states
@@ -332,15 +390,15 @@
     const footer = document.getElementById('modal-footer');
     if (currentMode === 'pending') {
       footer.innerHTML = `
-        <button onclick="rejectAction()" class="px-5 py-2 rounded-xl font-bold text-rose border border-rose-200">Reject & Delete</button>
-        <button onclick="enableEditMode()" class="px-5 py-2 rounded-xl font-bold text-sky border border-blue-200">✏️ Edit Data</button>
-        <button onclick="approveAction()" class="px-5 py-2 rounded-xl font-bold text-white bg-emerald shadow-lg hover:bg-emerald-600 transition">Approve & Push Live</button>
+        <button type="button" onclick="rejectAction()" class="px-5 py-2 rounded-xl font-bold text-rose border border-rose-200">Reject & Delete</button>
+        <button type="button" onclick="enableEditMode()" class="px-5 py-2 rounded-xl font-bold text-sky border border-blue-200">✏️ Edit Data</button>
+        <button type="button" onclick="approveAction()" class="px-5 py-2 rounded-xl font-bold text-white bg-emerald shadow-lg hover:bg-emerald-600 transition">Approve & Push Live</button>
       `;
     } else {
       footer.innerHTML = `
-        <button onclick="deleteLive()" class="px-5 py-2 rounded-xl font-bold text-rose border border-rose-200">🗑️ Unpublish</button>
-        <button onclick="enableEditMode()" class="px-5 py-2 rounded-xl font-bold text-sky border border-blue-200">✏️ Edit Data</button>
-        <button onclick="closeModal()" class="px-5 py-2 rounded-xl font-bold text-slate-500 bg-slate-100 shadow-sm">Close</button>
+        <button type="button" onclick="deleteLive()" class="px-5 py-2 rounded-xl font-bold text-rose border border-rose-200">🗑️ Unpublish</button>
+        <button type="button" onclick="enableEditMode()" class="px-5 py-2 rounded-xl font-bold text-sky border border-blue-200">✏️ Edit Data</button>
+        <button type="button" onclick="closeModal()" class="px-5 py-2 rounded-xl font-bold text-slate-500 bg-slate-100 shadow-sm">Close</button>
       `;
     }
   }
@@ -349,37 +407,35 @@
   window.openStudentView = () => window.open(`viewer.html#class=${currentItem.class}&subject=${currentItem.subject}&chapter=${currentItem.chapter}&type=${currentItem.type}`, '_blank');
 
   window.enableEditMode = () => {
-    // Reveal Edit Inputs
     document.getElementById('modal-title-view').classList.add('hidden');
     document.getElementById('modal-title-edit').classList.remove('hidden');
-    document.getElementById('modal-title-edit').value = currentItem.title;
+    document.getElementById('modal-title-edit').value = currentItem.title || '';
     
     document.getElementById('modal-content-view').classList.add('hidden');
     document.getElementById('modal-content-edit').classList.remove('hidden');
     
     document.getElementById('modal-footer').innerHTML = `
-      <button onclick="cancelEdit()" class="px-5 py-2 rounded-xl font-bold text-slate-500 border border-slate-300">Cancel Edit</button>
-      <button onclick="saveEdit()" class="px-5 py-2 rounded-xl font-bold text-white bg-sky shadow-lg">💾 Save Changes</button>
+      <button type="button" onclick="cancelEdit()" class="px-5 py-2 rounded-xl font-bold text-slate-500 border border-slate-300">Cancel Edit</button>
+      <button type="button" onclick="saveEdit()" class="px-5 py-2 rounded-xl font-bold text-white bg-sky shadow-lg">💾 Save Changes</button>
     `;
 
-    // Initialize the correct editor based on Type
     if(currentItem.type === 'quiz') {
       document.getElementById('admin-quill-wrapper').classList.add('hidden');
       document.getElementById('admin-quiz-wrapper').classList.remove('hidden');
       
-      const qData = currentItem.content[0];
-      document.getElementById('edit-quiz-q').value = qData.q;
-      document.getElementById('edit-quiz-opt0').value = qData.options[0];
-      document.getElementById('edit-quiz-opt1').value = qData.options[1];
-      document.getElementById('edit-quiz-opt2').value = qData.options[2];
-      document.getElementById('edit-quiz-opt3').value = qData.options[3];
-      document.getElementById('edit-quiz-ans').value = qData.answer;
+      const qData = (Array.isArray(currentItem.content) && currentItem.content[0]) || { q: '', options: ['', '', '', ''], answer: 0 };
+      document.getElementById('edit-quiz-q').value = qData.q || '';
+      document.getElementById('edit-quiz-opt0').value = qData.options?.[0] || '';
+      document.getElementById('edit-quiz-opt1').value = qData.options?.[1] || '';
+      document.getElementById('edit-quiz-opt2').value = qData.options?.[2] || '';
+      document.getElementById('edit-quiz-opt3').value = qData.options?.[3] || '';
+      document.getElementById('edit-quiz-ans').value = qData.answer ?? 0;
       
     } else {
       document.getElementById('admin-quiz-wrapper').classList.add('hidden');
       document.getElementById('admin-quill-wrapper').classList.remove('hidden');
-      if (!adminQuill) adminQuill = new Quill('#admin-quill', { theme: 'snow', modules: { formula: true, toolbar: [[{ 'header': [1, 2] }],['bold', 'italic'],[{ 'list': 'ordered'}, { 'list': 'bullet' }],['image', 'formula'],['clean']] }});
-      adminQuill.root.innerHTML = currentItem.content;
+      if (!adminQuill) adminQuill = new Quill('#admin-quill', { theme: 'snow', modules: { formula: true, toolbar: [[{ 'header': [1, 2, 3, false] }],['bold', 'italic', 'underline'],[{ 'list': 'ordered'}, { 'list': 'bullet' }],['link', 'image', 'formula'],['clean']] }});
+      adminQuill.root.innerHTML = currentItem.content || '';
     }
   };
 
@@ -392,22 +448,24 @@
   };
 
   window.saveEdit = async () => {
-    let newTitle = document.getElementById('modal-title-edit').value;
+    let newTitle = document.getElementById('modal-title-edit').value.trim() || "Untitled";
     let newContent = null;
 
     if(currentItem.type === 'quiz') {
-      // Rebuild the secure array from the Admin Form
-      newContent = [{
-        q: document.getElementById('edit-quiz-q').value,
+      const updatedFirstQuestion = {
+        q: document.getElementById('edit-quiz-q').value.trim(),
         options: [
-          document.getElementById('edit-quiz-opt0').value,
-          document.getElementById('edit-quiz-opt1').value,
-          document.getElementById('edit-quiz-opt2').value,
-          document.getElementById('edit-quiz-opt3').value
+          document.getElementById('edit-quiz-opt0').value.trim(),
+          document.getElementById('edit-quiz-opt1').value.trim(),
+          document.getElementById('edit-quiz-opt2').value.trim(),
+          document.getElementById('edit-quiz-opt3').value.trim()
         ],
-        answer: parseInt(document.getElementById('edit-quiz-ans').value)
-      }];
-      document.getElementById('modal-content-view').innerHTML = `<pre class="text-xs bg-slate-800 text-green-400 p-4 rounded-lg overflow-x-auto">${JSON.stringify(newContent, null, 2)}</pre>`;
+        answer: parseInt(document.getElementById('edit-quiz-ans').value, 10)
+      };
+      // Preserve any additional questions in the array if present
+      const restQuestions = Array.isArray(currentItem.content) && currentItem.content.length > 1 ? currentItem.content.slice(1) : [];
+      newContent = [updatedFirstQuestion, ...restQuestions];
+      document.getElementById('modal-content-view').innerHTML = renderQuizPreview(newContent);
     } else {
       newContent = adminQuill.root.innerHTML;
       document.getElementById('modal-content-view').innerHTML = newContent;
@@ -417,14 +475,17 @@
     currentItem.content = newContent;
     document.getElementById('modal-title-view').innerText = newTitle;
     
-    if(currentMode === 'live') {
-      try {
+    try {
+      if(currentMode === 'live') {
         await updateLiveContent(currentItem.id, newTitle, newContent);
         showToast("✅ Live Content Updated!", "bg-sky");
-        window.fetchData(); // Silently refresh the row
-      } catch(e) { alert("Error saving live edit."); }
-    } else {
-      showToast("Edit applied locally. Click Approve to push live.", "bg-slate-800");
+      } else {
+        await updatePendingContent(currentItem.id, newTitle, newContent);
+        showToast("✅ Pending Submission Updated & Saved!", "bg-sky");
+      }
+      window.fetchData();
+    } catch(e) {
+      alert("Error saving edit: " + e.message);
     }
     window.cancelEdit();
   };
@@ -461,6 +522,12 @@
     toast.innerText = message;
     setTimeout(() => toast.classList.remove('translate-y-20', 'opacity-0'), 100);
     setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3000);
+  }
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js');
+    });
   }
 </script>
 </body>

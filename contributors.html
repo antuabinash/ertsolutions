@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Our Contributors Leaderboard – ERT Odisha</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>tailwind.config = { theme: { extend: { colors: { sky: '#3A86FF', sun: '#FFBE0B', dark: '#1A1A2E', bg: '#F0F7FF', emerald: '#06D6A0'}, fontFamily: { baloo: ['"Baloo 2"', 'cursive'], nunito: ['Nunito', 'sans-serif']}}}}</script>
@@ -22,7 +25,10 @@
       <img src="logo.png" alt="Logo" class="h-8 hidden sm:block" onerror="this.style.display='none'">
       ERT <span class="text-sun">Odisha</span>
     </a>
-    <span class="bg-blue-50 text-sky px-4 py-1.5 rounded-full font-bold text-sm">Leaderboard 🏆</span>
+    <div class="flex items-center gap-3">
+      <a href="teacher-panel.html" class="text-xs font-bold text-sky bg-blue-50 px-3.5 py-1.5 rounded-full hover:bg-blue-100 transition">👨‍🏫 Teacher Panel</a>
+      <span class="bg-amber-50 text-amber-600 border border-amber-200 px-3.5 py-1.5 rounded-full font-bold text-xs">Leaderboard 🏆</span>
+    </div>
   </div>
 
   <main class="max-w-7xl mx-auto px-5 py-12 text-center">
@@ -30,10 +36,12 @@
     <h1 class="font-baloo text-4xl md:text-5xl font-bold text-dark mb-4">Meet Our <span class="text-sky">Top Contributors</span></h1>
     <p class="text-lg text-slate-500 mb-6 max-w-2xl mx-auto">Dedicated teachers from across Odisha working together to provide free, high-quality digital learning materials. Ranked by total published content.</p>
 
-    <!-- MANUAL REFRESH BUTTON TO FIX CACHE DELAYS -->
-    <button onclick="window.loadContributors()" class="text-sky font-bold bg-white border border-blue-200 px-6 py-3 rounded-xl mb-12 shadow-sm hover:bg-blue-50 transition flex items-center gap-2 mx-auto">
-      <span>🔄</span> Force Refresh Latest Data
-    </button>
+    <div class="flex flex-wrap items-center justify-center gap-3 mb-12 max-w-xl mx-auto">
+      <input type="text" id="search-contributor" oninput="filterContributors()" placeholder="🔍 Search teacher, school, or district..." class="flex-1 min-w-[220px] px-4 py-3 rounded-xl border border-slate-200 bg-white shadow-sm outline-none text-sm font-bold">
+      <button type="button" onclick="window.loadContributors()" class="text-sky font-bold bg-white border border-blue-200 px-5 py-3 rounded-xl shadow-sm hover:bg-blue-50 transition flex items-center gap-2 text-sm">
+        <span>🔄</span> Refresh
+      </button>
+    </div>
 
     <div id="loader" class="text-2xl animate-pulse mb-8 text-sky font-bold">
       <div class="text-5xl mb-4">☁️</div>
@@ -49,7 +57,14 @@
 <script type="module">
   import { getAllTeachers, getLiveContentAll } from './firebase-engine.js';
 
-  // Make it globally accessible for the button
+  let allRankedTeachers = [];
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.innerText = str || '';
+    return div.innerHTML;
+  }
+
   window.loadContributors = async () => {
     document.getElementById('loader').classList.remove('hidden');
     document.getElementById('contributors-grid').innerHTML = '';
@@ -57,61 +72,113 @@
     try {
       const [teachers, liveContent] = await Promise.all([ getAllTeachers(), getLiveContentAll() ]);
       document.getElementById('loader').classList.add('hidden');
-      const grid = document.getElementById('contributors-grid');
       
-      const contributionCounts = {};
+      // Track UID-based counts and legacy name-only counts separately so both sum accurately
+      const countsByUid = {};
+      const countsByLegacyName = {};
+
       liveContent.forEach(item => {
-        // Tie to the UID for accuracy, fallback to typed name for legacy test data
-        const key = item.authorId || item.author; 
-        if(key) contributionCounts[key] = (contributionCounts[key] || 0) + 1;
+        if (item.authorId) {
+          countsByUid[item.authorId] = (countsByUid[item.authorId] || 0) + 1;
+        } else if (item.author) {
+          countsByLegacyName[item.author] = (countsByLegacyName[item.author] || 0) + 1;
+        }
       });
 
-      // Map counts, FILTER OUT anyone with 0, and SORT highest to lowest
-      const rankedTeachers = teachers.map(t => {
-        const count = contributionCounts[t.uid] || contributionCounts[t.name] || 0;
-        return { ...t, liveCount: count };
-      }).filter(t => t.liveCount > 0).sort((a, b) => b.liveCount - a.liveCount);
+      const matchedLegacyNames = new Set();
 
-      // Handle empty state if no one has > 0 live items
-      if(rankedTeachers.length === 0) { 
-        grid.innerHTML = `<div class="col-span-full text-center p-8 text-slate-400 font-bold text-xl">No live contributions yet. Be the first to publish!</div>`; 
-        return; 
-      }
+      const rankedFromProfiles = teachers.map(t => {
+        const uidCount = t.uid ? (countsByUid[t.uid] || 0) : 0;
+        const legacyCount = t.name ? (countsByLegacyName[t.name] || 0) : 0;
+        if (t.name && legacyCount > 0) matchedLegacyNames.add(t.name);
+        return { ...t, liveCount: uidCount + legacyCount };
+      });
 
-      rankedTeachers.forEach((t, index) => {
-        const rank = index + 1;
-        const avatar = t.pic || `https://api.dicebear.com/7.x/initials/svg?seed=${t.name}`;
-        const dist = t.dist || "Odisha";
-        const block = t.block || "Educator";
-        
-        let rankHtml = '';
-        if (rank === 1) rankHtml = `<div class="rank-badge bg-yellow-400 text-white text-2xl">🥇</div>`;
-        else if (rank === 2) rankHtml = `<div class="rank-badge bg-slate-300 text-white text-xl">🥈</div>`;
-        else if (rank === 3) rankHtml = `<div class="rank-badge bg-amber-600 text-white text-xl">🥉</div>`;
-        else rankHtml = `<div class="rank-badge bg-slate-100 text-slate-500 text-sm">#${rank}</div>`;
+      // Also include any legacy contributors who published content without a Teachers profile doc
+      Object.keys(countsByLegacyName).forEach(authorName => {
+        if (!matchedLegacyNames.has(authorName)) {
+          rankedFromProfiles.push({
+            uid: authorName,
+            name: authorName,
+            dist: "Odisha",
+            block: "Educator",
+            liveCount: countsByLegacyName[authorName]
+          });
+        }
+      });
 
-        grid.innerHTML += `
-          <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 teacher-card flex flex-col items-center text-center mt-4">
-            ${rankHtml}
-            <div class="w-24 h-24 rounded-full overflow-hidden mb-4 border-4 border-blue-50 shadow-inner -mt-10 bg-white">
-              <img src="${avatar}" class="w-full h-full object-cover">
-            </div>
-            <h3 class="font-baloo text-xl font-bold text-dark w-full truncate px-2">${t.name}</h3>
-            <p class="text-xs font-bold text-sky uppercase tracking-wide mt-1">${block}</p>
-            <p class="text-xs text-slate-400 mt-1 mb-4 flex items-center justify-center gap-1">📍 ${dist}</p>
-            
-            <div class="w-full bg-slate-50 rounded-xl p-3 border border-slate-100 flex flex-col items-center justify-center">
-              <span class="text-2xl font-baloo font-bold text-emerald-500">${t.liveCount}</span>
-              <span class="text-[0.65rem] font-bold text-slate-500 uppercase tracking-wider">Live Uploads</span>
-            </div>
+      allRankedTeachers = rankedFromProfiles
+        .filter(t => t.liveCount > 0)
+        .sort((a, b) => b.liveCount - a.liveCount)
+        .map((t, idx) => ({ ...t, rank: idx + 1 }));
+
+      window.filterContributors();
+    } catch (err) {
+      document.getElementById('loader').innerText = "Error loading leaderboard data.";
+      console.error(err);
+    }
+  };
+
+  window.filterContributors = () => {
+    const grid = document.getElementById('contributors-grid');
+    const q = (document.getElementById('search-contributor')?.value || '').toLowerCase().trim();
+
+    if (allRankedTeachers.length === 0) {
+      grid.innerHTML = `<div class="col-span-full text-center p-8 text-slate-400 font-bold text-xl">No live contributions yet. Be the first to publish!</div>`;
+      return;
+    }
+
+    const filtered = allRankedTeachers.filter(t => {
+      if (!q) return true;
+      return (t.name || '').toLowerCase().includes(q) ||
+             (t.dist || '').toLowerCase().includes(q) ||
+             (t.block || '').toLowerCase().includes(q);
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div class="col-span-full text-center p-8 text-slate-400 font-bold text-lg">No contributors match "${escapeHtml(q)}".</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(t => {
+      const rank = t.rank;
+      const safeName = escapeHtml(t.name || 'Educator');
+      const avatar = t.pic || `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(t.name || 'T')}`;
+      const dist = escapeHtml(t.dist || "Odisha");
+      const block = escapeHtml(t.block || "Educator");
+      
+      let rankHtml = '';
+      if (rank === 1) rankHtml = `<div class="rank-badge bg-yellow-400 text-white text-2xl">🥇</div>`;
+      else if (rank === 2) rankHtml = `<div class="rank-badge bg-slate-300 text-white text-xl">🥈</div>`;
+      else if (rank === 3) rankHtml = `<div class="rank-badge bg-amber-600 text-white text-xl">🥉</div>`;
+      else rankHtml = `<div class="rank-badge bg-slate-100 text-slate-500 text-sm">#${rank}</div>`;
+
+      return `
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 teacher-card flex flex-col items-center text-center mt-4">
+          ${rankHtml}
+          <div class="w-24 h-24 rounded-full overflow-hidden mb-4 border-4 border-blue-50 shadow-inner -mt-10 bg-white">
+            <img src="${avatar}" alt="${safeName}" class="w-full h-full object-cover">
           </div>
-        `;
-      });
-    } catch (err) { document.getElementById('loader').innerText = "Error loading leaderboard data."; console.error(err); }
-  }
+          <h3 class="font-baloo text-xl font-bold text-dark w-full truncate px-2">${safeName}</h3>
+          <p class="text-xs font-bold text-sky uppercase tracking-wide mt-1">${block}</p>
+          <p class="text-xs text-slate-400 mt-1 mb-4 flex items-center justify-center gap-1">📍 ${dist}</p>
+          
+          <div class="w-full bg-slate-50 rounded-xl p-3 border border-slate-100 flex flex-col items-center justify-center">
+            <span class="text-2xl font-baloo font-bold text-emerald-500">${t.liveCount}</span>
+            <span class="text-[0.65rem] font-bold text-slate-500 uppercase tracking-wider">Live Uploads</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  };
 
-  // Load automatically on page visit
   window.loadContributors();
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js');
+    });
+  }
 </script>
 
 </body>

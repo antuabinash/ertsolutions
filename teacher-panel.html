@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Teacher Panel – ERT Odisha</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>tailwind.config = { theme: { extend: { colors: { sky: '#3A86FF', sun: '#FFBE0B', dark: '#1A1A2E', bg: '#F0F7FF'}, fontFamily: { baloo: ['"Baloo 2"', 'cursive'], nunito: ['Nunito', 'sans-serif']}}}}</script>
@@ -42,45 +45,53 @@
         <span id="toggle-text">New teacher?</span> 
         <button type="button" onclick="toggleAuthMode()" class="text-sky font-bold hover:underline" id="toggle-btn">Sign Up Here</button>
       </p>
+      <div class="mt-6 pt-4 border-t border-slate-100">
+        <a href="index.html" class="text-xs font-bold text-slate-400 hover:text-sky">❮ Back to Student Home</a>
+      </div>
     </div>
   </div>
 
   <div id="dashboard" class="hidden min-h-screen flex flex-col">
     <header class="bg-white shadow-sm sticky top-0 z-50">
-      <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-        <div class="flex items-center gap-2">
+      <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+        <a href="index.html" class="flex items-center gap-2 text-decoration-none" title="Back to Home">
           <div class="w-10 h-10 bg-sky text-white rounded-lg flex items-center justify-center text-xl">📚</div>
           <div class="hidden sm:block">
             <span class="font-baloo text-xl font-bold text-sky block leading-tight">ERT <span class="text-sun">Odisha</span></span>
             <span class="text-[0.65rem] font-bold text-slate-400 uppercase tracking-widest" id="dash-email-display">user@email.com</span>
           </div>
-        </div>
+        </a>
         
-        <div class="flex gap-2 bg-slate-100 p-1 rounded-xl">
-          <button onclick="switchTab('tab-entry')" id="btn-tab-entry" class="tab-btn active px-4 py-1.5 rounded-lg text-sm font-bold text-slate-500 border border-transparent transition">Entry</button>
-          <button onclick="switchTab('tab-profile')" id="btn-tab-profile" class="tab-btn px-4 py-1.5 rounded-lg text-sm font-bold text-slate-500 border border-transparent transition">Profile</button>
+        <div class="flex gap-1.5 bg-slate-100 p-1 rounded-xl">
+          <button type="button" onclick="switchTab('tab-entry')" id="btn-tab-entry" class="tab-btn active px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-500 border border-transparent transition">➕ Add Content</button>
+          <button type="button" onclick="switchTab('tab-history')" id="btn-tab-history" class="tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-500 border border-transparent transition">📂 My Submissions</button>
+          <button type="button" onclick="switchTab('tab-profile')" id="btn-tab-profile" class="tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-500 border border-transparent transition">👤 Profile</button>
         </div>
 
-        <button onclick="logout()" class="text-sm font-bold text-rose-500 hover:text-rose-600">Logout</button>
+        <button type="button" onclick="logout()" class="text-sm font-bold text-rose-500 hover:text-rose-600">Logout</button>
       </div>
     </header>
 
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8 relative">
       
+      <!-- TAB 1: CONTENT ENTRY -->
       <div id="tab-entry" class="block">
         <div class="flex justify-between items-center mb-2 px-1">
           <h3 class="font-bold text-slate-500 uppercase tracking-wide text-sm">My Contributions</h3>
-          <button onclick="refreshStats()" class="text-sky text-xs font-bold bg-blue-50 px-3 py-1.5 rounded-lg hover:bg-blue-100 transition">🔄 Refresh Stats</button>
+          <div class="flex gap-2">
+            <a href="contributors.html" class="text-amber-600 text-xs font-bold bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-lg hover:bg-amber-100 transition">🏆 Leaderboard</a>
+            <button type="button" onclick="refreshStats()" class="text-sky text-xs font-bold bg-blue-50 px-3 py-1.5 rounded-lg hover:bg-blue-100 transition">🔄 Refresh Stats</button>
+          </div>
         </div>
         <div class="grid grid-cols-2 gap-4 mb-6">
-          <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 flex items-center gap-3">
+          <div onclick="switchTab('tab-history')" class="cursor-pointer bg-emerald-50 border border-emerald-100 rounded-2xl p-4 flex items-center gap-3 hover:shadow-sm transition">
             <div class="text-3xl">🌟</div>
             <div>
               <p class="text-xs font-bold text-emerald-600 uppercase">Live Published</p>
               <h4 class="font-baloo text-2xl font-bold text-emerald-800" id="stat-my-live">0</h4>
             </div>
           </div>
-          <div class="bg-orange-50 border border-orange-100 rounded-2xl p-4 flex items-center gap-3">
+          <div onclick="switchTab('tab-history')" class="cursor-pointer bg-orange-50 border border-orange-100 rounded-2xl p-4 flex items-center gap-3 hover:shadow-sm transition">
             <div class="text-3xl">⏳</div>
             <div>
               <p class="text-xs font-bold text-orange-600 uppercase">In Review</p>
@@ -90,49 +101,89 @@
         </div>
 
         <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 mb-8 relative">
-          <h2 class="font-baloo text-2xl font-bold text-dark mb-6 border-b pb-4">1. Content Target</h2>
+          <h2 class="font-baloo text-2xl font-bold text-dark mb-4 border-b pb-4">1. Select Content Target</h2>
           
-          <p class="text-xs text-emerald-700 font-bold mb-4 bg-emerald-50 border border-emerald-200 p-3 rounded-xl shadow-sm">
-            🌟 <strong class="text-sm">Crowdsourcing Active:</strong> You can submit as many individual questions or notes as you want! Your submissions will be automatically combined with other teachers' submissions to create one giant Master Quiz or Master Document for the students!
+          <p class="text-xs text-emerald-700 font-bold mb-5 bg-emerald-50 border border-emerald-200 p-3 rounded-xl shadow-sm">
+            🌟 <strong class="text-sm">Rapid Crowdsourcing Enabled:</strong> After submitting an item, your Class, Subject, Chapter, and Type stay selected so you can immediately add the next question or note without re-selecting dropdowns!
           </p>
           
-          <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-            <select id="sel-class" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50" onchange="updateSubjects()"><option value="" disabled selected>Select Class</option><option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option><option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option></select>
-            <select id="sel-subject" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 disabled:opacity-50" disabled><option value="" disabled selected>Select Subject</option></select>
-            <select id="sel-chapter" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 disabled:opacity-50" disabled><option value="" disabled selected>Select Chapter</option></select>
-            
-            <select id="sel-type" class="w-full px-4 py-3 rounded-xl border border-sky bg-blue-50 text-sky font-bold" onchange="renderEditor()">
-              <option value="" disabled selected>Choose Type...</option>
-              <option value="notes">📓 Notes</option>
-              <optgroup label="Lesson Plans">
-                <option value="lesson_1">📋 Lesson Note 1</option><option value="lesson_2">📋 Lesson Note 2</option>
-                <option value="lesson_3">📋 Lesson Note 3</option><option value="lesson_4">📋 Lesson Note 4</option>
-                <option value="lesson_5">📋 Lesson Note 5</option><option value="lesson_6">📋 Lesson Note 6</option>
-                <option value="lesson_7">📋 Lesson Note 7</option><option value="lesson_8">📋 Lesson Note 8</option>
-                <option value="lesson_9">📋 Lesson Note 9</option><option value="lesson_10">📋 Lesson Note 10</option>
-              </optgroup>
-              <option value="innovative">💡 Innovative Practices</option>
-              <option value="tlm">🧩 TLM</option>
-              <optgroup label="Question & Answer">
-                <option value="qa_very_short">⚡ Q&A - Very Short</option>
-                <option value="qa_short">📝 Q&A - Short</option>
-                <option value="qa_long">✍️ Q&A - Long</option>
-                <option value="qa_objective">🎯 Q&A - Objective (Text)</option>
-              </optgroup>
-              <option value="quiz">🕹️ Interactive Quiz Game</option>
-            </select>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Class</label>
+              <select id="sel-class" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 font-bold" onchange="updateSubjects()">
+                <option value="" disabled selected>Select Class</option>
+                <option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option><option value="4">Class 4</option>
+                <option value="5">Class 5</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Subject</label>
+              <select id="sel-subject" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 font-bold disabled:opacity-50" disabled onchange="checkTargetReady()">
+                <option value="" disabled selected>Select Subject</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Chapter</label>
+              <select id="sel-chapter" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 font-bold disabled:opacity-50" disabled onchange="checkTargetReady()">
+                <option value="" disabled selected>Select Chapter</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sky uppercase mb-1">Content Type</label>
+              <select id="sel-type" class="w-full px-4 py-3 rounded-xl border border-sky bg-blue-50 text-sky font-bold disabled:opacity-50" disabled onchange="renderEditor()">
+                <option value="" disabled selected>Choose Type...</option>
+                <option value="notes">📓 Notes</option>
+                <optgroup label="Lesson Plans">
+                  <option value="lesson_1">📋 Lesson Note 1</option><option value="lesson_2">📋 Lesson Note 2</option>
+                  <option value="lesson_3">📋 Lesson Note 3</option><option value="lesson_4">📋 Lesson Note 4</option>
+                  <option value="lesson_5">📋 Lesson Note 5</option><option value="lesson_6">📋 Lesson Note 6</option>
+                  <option value="lesson_7">📋 Lesson Note 7</option><option value="lesson_8">📋 Lesson Note 8</option>
+                  <option value="lesson_9">📋 Lesson Note 9</option><option value="lesson_10">📋 Lesson Note 10</option>
+                </optgroup>
+                <option value="innovative">💡 Innovative Practices</option>
+                <option value="tlm">🧩 TLM</option>
+                <optgroup label="Question & Answer">
+                  <option value="qa_very_short">⚡ Q&A - Very Short</option>
+                  <option value="qa_short">📝 Q&A - Short</option>
+                  <option value="qa_long">✍️ Q&A - Long</option>
+                  <option value="qa_objective">🎯 Q&A - Objective (Text)</option>
+                </optgroup>
+                <option value="quiz">🕹️ Interactive Quiz Game</option>
+              </select>
+            </div>
           </div>
         </div>
 
         <div id="editor-container" class="hidden bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
-          <h2 class="font-baloo text-2xl font-bold text-dark mb-6 border-b pb-4" id="editor-title">2. Add Content</h2>
+          <div class="flex justify-between items-center mb-6 border-b pb-4">
+            <h2 class="font-baloo text-2xl font-bold text-dark" id="editor-title">2. Add Content</h2>
+            <span class="text-xs font-bold text-slate-400" id="session-counter"></span>
+          </div>
           <div id="dynamic-workspace"></div>
-          <div class="mt-8 flex justify-end pt-6 border-t">
-            <button id="save-btn" onclick="saveContent()" class="bg-sky text-white font-bold py-3 px-8 rounded-xl shadow-lg hover:bg-blue-600 transition">💾 Submit to Admin</button>
+          <div class="mt-8 flex flex-wrap justify-between items-center gap-4 pt-6 border-t">
+            <button type="button" onclick="clearEditorFields()" class="text-sm font-bold text-slate-400 hover:text-slate-600">🧹 Clear Form</button>
+            <button type="button" id="save-btn" onclick="saveContent()" class="bg-sky text-white font-bold py-3 px-8 rounded-xl shadow-lg hover:bg-blue-600 transition">💾 Submit & Add Next</button>
           </div>
         </div>
       </div>
 
+      <!-- TAB 2: MY SUBMISSIONS HISTORY -->
+      <div id="tab-history" class="hidden">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+          <div class="p-6 border-b border-slate-100 flex flex-wrap justify-between items-center gap-4 bg-slate-50">
+            <div>
+              <h2 class="font-baloo text-2xl font-bold text-dark">My Submissions</h2>
+              <p class="text-xs font-bold text-slate-400">Track items awaiting review and live published materials</p>
+            </div>
+            <button type="button" onclick="loadMySubmissions()" class="text-sky font-bold text-sm bg-blue-50 px-4 py-2 rounded-lg hover:bg-blue-100">🔄 Refresh List</button>
+          </div>
+          <div id="submissions-list" class="divide-y divide-slate-100">
+            <div class="p-8 text-center text-slate-400 font-bold">Loading your submissions...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: PROFILE -->
       <div id="tab-profile" class="hidden max-w-2xl mx-auto">
         <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
           <div class="text-center mb-8">
@@ -159,10 +210,7 @@
   <div id="toast" class="fixed bottom-5 right-5 bg-emerald-500 text-white px-6 py-3 rounded-lg shadow-2xl font-bold transform translate-y-20 opacity-0 transition-all z-50"></div>
 
 <script type="module">
-  localStorage.removeItem('ert_teacher_name');
-  sessionStorage.clear();
-
-  import { submitContent, loginUser, registerUser, logoutUser, auth, getTeacherStats, saveTeacherProfile, getTeacherProfile } from './firebase-engine.js';
+  import { submitContent, loginUser, registerUser, logoutUser, auth, getTeacherStats, getTeacherSubmissions, rejectContent, saveTeacherProfile, getTeacherProfile } from './firebase-engine.js';
   import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
   const commonSubjects = { odia: 'Odia', math: 'Mathematics', paribesa: 'Paribesa (EVS)', eng: 'English', sci: 'Science', soc: 'Social Science', hindi: 'Hindi', skt: 'Sanskrit' };
@@ -173,8 +221,16 @@
 
   let quillEditor = null;
   let teacherDisplayName = ""; 
+  let pendingSignupName = "";
   let isLoginMode = true;
   let profileBase64 = "";
+  let sessionSubmitCount = 0;
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.innerText = str || '';
+    return div.innerHTML;
+  }
 
   window.refreshStats = async () => {
     if(!auth.currentUser) return;
@@ -188,6 +244,62 @@
     } catch (err) { liveEl.innerText = "0"; pendingEl.innerText = "0"; }
   };
 
+  window.loadMySubmissions = async () => {
+    if (!auth.currentUser) return;
+    const listEl = document.getElementById('submissions-list');
+    listEl.innerHTML = `<div class="p-8 text-center text-slate-400 font-bold">⏳ Loading your submissions...</div>`;
+    try {
+      const { pending, live } = await getTeacherSubmissions(auth.currentUser.uid, teacherDisplayName);
+      if (pending.length === 0 && live.length === 0) {
+        listEl.innerHTML = `<div class="p-10 text-center text-slate-400 font-bold">You haven't submitted any content yet. Head to "➕ Add Content" to get started!</div>`;
+        return;
+      }
+      let html = '';
+      pending.forEach(item => {
+        html += `
+          <div class="p-5 hover:bg-slate-50 flex flex-wrap justify-between items-center gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-100 text-orange-700 uppercase">⏳ In Review</span>
+                <span class="text-xs font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded">Class ${escapeHtml(item.class)} • ${escapeHtml(commonSubjects[item.subject] || item.subject)} • Ch ${escapeHtml(item.chapter)} • ${escapeHtml(item.typeName)}</span>
+              </div>
+              <h4 class="font-bold text-dark text-lg">${escapeHtml(item.title)}</h4>
+            </div>
+            <button type="button" onclick="withdrawPending('${item.id}')" class="text-xs font-bold text-rose-500 border border-rose-200 px-3 py-1.5 rounded-lg hover:bg-rose-50 transition">🗑️ Withdraw</button>
+          </div>`;
+      });
+      live.forEach(item => {
+        const viewerUrl = `viewer.html#class=${item.class}&subject=${item.subject}&chapter=${item.chapter}&type=${item.type}`;
+        html += `
+          <div class="p-5 hover:bg-slate-50 flex flex-wrap justify-between items-center gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 uppercase">🌟 Live</span>
+                <span class="text-xs font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded">Class ${escapeHtml(item.class)} • ${escapeHtml(commonSubjects[item.subject] || item.subject)} • Ch ${escapeHtml(item.chapter)} • ${escapeHtml(item.typeName)}</span>
+              </div>
+              <h4 class="font-bold text-dark text-lg">${escapeHtml(item.title)}</h4>
+            </div>
+            <a href="${viewerUrl}" target="_blank" class="text-xs font-bold text-sky border border-blue-200 bg-blue-50 px-3.5 py-1.5 rounded-lg hover:bg-blue-100 transition">🎓 View Live</a>
+          </div>`;
+      });
+      listEl.innerHTML = html;
+    } catch (e) {
+      listEl.innerHTML = `<div class="p-8 text-center text-rose-500 font-bold">Error loading submissions.</div>`;
+    }
+  };
+
+  window.withdrawPending = async (docId) => {
+    if (!confirm("Withdraw and delete this pending submission?")) return;
+    try {
+      await rejectContent(docId);
+      showToast("🗑️ Pending submission withdrawn");
+      await window.loadMySubmissions();
+      await window.refreshStats();
+    } catch (e) {
+      alert("Could not withdraw submission: " + e.message);
+    }
+  };
+
   onAuthStateChanged(auth, async (user) => {
     document.getElementById('auth-loader').classList.add('hidden'); 
     if (user) { 
@@ -199,17 +311,19 @@
       document.getElementById('dashboard').classList.add('hidden');
       document.getElementById('auth-email').value = "";
       document.getElementById('auth-password').value = "";
+      document.getElementById('auth-btn').innerText = isLoginMode ? "Secure Sign In" : "Sign Up & Access Panel";
     }
   });
 
   window.switchTab = (tabId) => {
-    document.getElementById('tab-entry').classList.add('hidden');
-    document.getElementById('tab-profile').classList.add('hidden');
+    ['tab-entry', 'tab-history', 'tab-profile'].forEach(id => {
+      document.getElementById(id).classList.add('hidden');
+      document.getElementById('btn-' + id).classList.remove('active');
+    });
     document.getElementById(tabId).classList.remove('hidden');
-    document.getElementById('btn-tab-entry').classList.remove('active');
-    document.getElementById('btn-tab-profile').classList.remove('active');
     document.getElementById('btn-' + tabId).classList.add('active');
     if (tabId === 'tab-entry') window.refreshStats();
+    if (tabId === 'tab-history') window.loadMySubmissions();
   };
 
   window.toggleAuthMode = () => {
@@ -230,7 +344,7 @@
   };
 
   function compressImageToBase64(file, maxWidth = 600, quality = 0.6) {
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve) => {
       const reader = new FileReader(); reader.readAsDataURL(file);
       reader.onload = (e) => {
         const img = new Image(); img.src = e.target.result;
@@ -248,9 +362,9 @@
 
   document.getElementById('auth-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const email = document.getElementById('auth-email').value;
+    const email = document.getElementById('auth-email').value.trim();
     const password = document.getElementById('auth-password').value;
-    const name = document.getElementById('auth-name').value;
+    const name = document.getElementById('auth-name').value.trim();
     const btn = document.getElementById('auth-btn');
     const originalText = btn.innerText;
     btn.innerText = "Authenticating...";
@@ -259,10 +373,20 @@
       if(isLoginMode) {
         await loginUser(email, password);
       } else {
+        if (!name) {
+          btn.innerText = originalText;
+          return alert("Please enter your Display Name.");
+        }
+        pendingSignupName = name;
         const userCred = await registerUser(email, password);
         await saveTeacherProfile(userCred.user.uid, { name: name, email: email, dateJoined: new Date().getTime() });
+        await loadDashboard(userCred.user);
       }
-    } catch(error) { alert("Authentication Error: " + error.message); btn.innerText = originalText; }
+    } catch(error) {
+      pendingSignupName = "";
+      alert("Authentication Error: " + error.message);
+      btn.innerText = originalText;
+    }
   });
 
   async function loadDashboard(user) {
@@ -271,7 +395,7 @@
     
     try {
       const profile = await getTeacherProfile(user.uid);
-      teacherDisplayName = profile?.name || "Teacher";
+      teacherDisplayName = profile?.name || pendingSignupName || "Teacher";
       
       document.getElementById('prof-display-name').innerText = teacherDisplayName;
       document.getElementById('prof-name').value = teacherDisplayName === "Teacher" ? "" : teacherDisplayName;
@@ -305,12 +429,12 @@
     const btn = document.getElementById('prof-save-btn');
     btn.innerText = "Saving...";
     
-    teacherDisplayName = document.getElementById('prof-name').value;
+    teacherDisplayName = document.getElementById('prof-name').value.trim();
     
     const data = {
       name: teacherDisplayName,
-      dist: document.getElementById('prof-dist').value,
-      block: document.getElementById('prof-block').value,
+      dist: document.getElementById('prof-dist').value.trim(),
+      block: document.getElementById('prof-block').value.trim(),
       pic: profileBase64
     };
 
@@ -327,18 +451,39 @@
     const classId = document.getElementById('sel-class').value;
     const subSelect = document.getElementById('sel-subject');
     const chapSelect = document.getElementById('sel-chapter');
+    const currentSub = subSelect.value;
+    const currentChap = chapSelect.value;
+
     subSelect.innerHTML = '<option value="" disabled selected>Select Subject</option>';
     if (classId) {
-      classSubjectsMap[classId].forEach(subKey => { subSelect.innerHTML += `<option value="${subKey}">${commonSubjects[subKey]}</option>`; });
+      classSubjectsMap[classId].forEach(subKey => {
+        subSelect.innerHTML += `<option value="${subKey}">${commonSubjects[subKey]}</option>`;
+      });
       subSelect.disabled = false;
+      if (classSubjectsMap[classId].includes(currentSub)) subSelect.value = currentSub;
+
       chapSelect.innerHTML = '<option value="" disabled selected>Select Chapter</option>';
-      for(let i=1; i<=10; i++) chapSelect.innerHTML += `<option value="${i<10?'0'+i:i}">Chapter ${i}</option>`;
+      for(let i=1; i<=10; i++) {
+        const val = i < 10 ? '0' + i : String(i);
+        chapSelect.innerHTML += `<option value="${val}">Chapter ${i}</option>`;
+      }
       chapSelect.disabled = false;
+      if (currentChap) chapSelect.value = currentChap;
     }
+    window.checkTargetReady();
+  };
+
+  window.checkTargetReady = () => {
+    const cls = document.getElementById('sel-class').value;
+    const sub = document.getElementById('sel-subject').value;
+    const chp = document.getElementById('sel-chapter').value;
+    const typeSelect = document.getElementById('sel-type');
+    typeSelect.disabled = !(cls && sub && chp);
   };
 
   window.renderEditor = () => {
     const type = document.getElementById('sel-type').value;
+    if (!type) return;
     const typeText = document.getElementById('sel-type').options[document.getElementById('sel-type').selectedIndex].text;
     document.getElementById('editor-container').classList.remove('hidden');
     document.getElementById('editor-title').innerText = `2. Write ${typeText}`;
@@ -347,85 +492,149 @@
 
     if (type === 'quiz') {
       workspace.innerHTML = `
-        <input type="text" id="content-title" placeholder="Quiz Title" class="w-full px-4 py-3 rounded-xl border border-slate-200 mb-4 outline-none">
-        <textarea id="quiz-q" rows="2" placeholder="Question Text..." class="w-full px-4 py-3 rounded-xl border border-slate-200 mb-4 outline-none"></textarea>
-        <div class="grid grid-cols-2 gap-4 mb-4">
-          <input type="text" id="opt-a" placeholder="Option A" class="w-full px-4 py-2 border rounded-lg outline-none">
-          <input type="text" id="opt-b" placeholder="Option B" class="w-full px-4 py-2 border rounded-lg outline-none">
-          <input type="text" id="opt-c" placeholder="Option C" class="w-full px-4 py-2 border rounded-lg outline-none">
-          <input type="text" id="opt-d" placeholder="Option D" class="w-full px-4 py-2 border rounded-lg outline-none">
+        <input type="text" id="content-title" placeholder="Quiz Topic / Title (optional, e.g. Living & Non-Living)" class="w-full px-4 py-3 rounded-xl border border-slate-200 mb-4 outline-none">
+        <textarea id="quiz-q" rows="2" placeholder="Enter Question Text *" class="w-full px-4 py-3 rounded-xl border border-slate-200 mb-4 outline-none"></textarea>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <input type="text" id="opt-a" placeholder="Option A *" class="w-full px-4 py-2.5 border rounded-lg outline-none">
+          <input type="text" id="opt-b" placeholder="Option B *" class="w-full px-4 py-2.5 border rounded-lg outline-none">
+          <input type="text" id="opt-c" placeholder="Option C *" class="w-full px-4 py-2.5 border rounded-lg outline-none">
+          <input type="text" id="opt-d" placeholder="Option D *" class="w-full px-4 py-2.5 border rounded-lg outline-none">
         </div>
-        <label class="block font-bold mb-2">Correct Answer</label>
-        <select id="quiz-correct" class="px-4 py-2 border rounded-lg bg-emerald-50"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+        <label class="block font-bold mb-2 text-sm">Correct Answer</label>
+        <select id="quiz-correct" class="px-4 py-2.5 border rounded-lg bg-emerald-50 font-bold text-emerald-800"><option value="0">Option A</option><option value="1">Option B</option><option value="2">Option C</option><option value="3">Option D</option></select>
       `;
     } else if (type === 'tlm') {
       workspace.innerHTML = `
-        <input type="text" id="content-title" placeholder="TLM Title" class="w-full px-4 py-3 rounded-xl border border-slate-200 mb-4 outline-none">
-        <textarea id="tlm-desc" rows="3" placeholder="Instructions..." class="w-full px-4 py-3 rounded-xl border border-slate-200 mb-4 outline-none"></textarea>
+        <input type="text" id="content-title" placeholder="TLM Title *" class="w-full px-4 py-3 rounded-xl border border-slate-200 mb-4 outline-none">
+        <textarea id="tlm-desc" rows="4" placeholder="Write how to prepare and use this TLM *" class="w-full px-4 py-3 rounded-xl border border-slate-200 mb-4 outline-none"></textarea>
         <input type="file" id="tlm-file" accept="image/*" class="w-full px-4 py-3 border border-sky border-dashed rounded-xl bg-blue-50 text-sky font-bold cursor-pointer">
       `;
     } else {
       workspace.innerHTML = `
-        <input type="text" id="content-title" placeholder="${type.startsWith('qa_') ? 'Question Text' : 'Main Heading/Title'}" class="w-full px-4 py-3 rounded-xl border border-slate-200 mb-4 outline-none">
+        <input type="text" id="content-title" placeholder="${type.startsWith('qa_') ? 'Enter the Question Text *' : 'Enter Heading / Title *'}" class="w-full px-4 py-3 rounded-xl border border-slate-200 mb-4 outline-none">
         <div id="quill-editor" class="bg-white"></div>
       `;
-      quillEditor = new Quill('#quill-editor', { theme: 'snow', placeholder: type.startsWith('qa_') ? 'Write the answer explanation here...' : 'Write your content here...', modules: { formula: true, toolbar: [[{ 'header': [1,2,3,false] }],['bold','italic','underline'],[{ 'list': 'ordered'},{ 'list': 'bullet' }],['link','image','formula'],['clean']] } });
+      quillEditor = new Quill('#quill-editor', {
+        theme: 'snow',
+        placeholder: type.startsWith('qa_') ? 'Write the answer / explanation here...' : 'Write your study material here...',
+        modules: {
+          formula: true,
+          toolbar: [[{ 'header': [1,2,3,false] }],['bold','italic','underline'],[{ 'list': 'ordered'},{ 'list': 'bullet' }],['link','image','formula'],['clean']]
+        }
+      });
+    }
+  };
+
+  window.clearEditorFields = () => {
+    const type = document.getElementById('sel-type').value;
+    if (type === 'quiz') {
+      document.getElementById('quiz-q').value = '';
+      document.getElementById('opt-a').value = '';
+      document.getElementById('opt-b').value = '';
+      document.getElementById('opt-c').value = '';
+      document.getElementById('opt-d').value = '';
+      document.getElementById('quiz-correct').value = '0';
+      document.getElementById('quiz-q').focus();
+    } else if (type === 'tlm') {
+      document.getElementById('content-title').value = '';
+      document.getElementById('tlm-desc').value = '';
+      document.getElementById('tlm-file').value = '';
+      document.getElementById('content-title').focus();
+    } else if (quillEditor) {
+      document.getElementById('content-title').value = '';
+      quillEditor.setContents([]);
+      document.getElementById('content-title').focus();
     }
   };
 
   window.saveContent = async () => {
     if(!teacherDisplayName || teacherDisplayName === "Teacher") {
       switchTab('tab-profile');
-      return alert("Please set your Name in the Profile tab first!");
+      return alert("Please set your Display Name in the Profile tab first!");
     }
-    
-    const btn = document.getElementById('save-btn');
-    btn.innerText = "⏳ Uploading..."; btn.disabled = true;
 
     const cls = document.getElementById('sel-class').value;
     const sub = document.getElementById('sel-subject').value;
     const chp = document.getElementById('sel-chapter').value;
     const selType = document.getElementById('sel-type');
     const type = selType.value;
-    const typeName = selType.options[selType.selectedIndex].text.replace(/📋 |💡 |🧩 |⚡ |📝 |✍️ |🎯 |🕹️ |📓 /g, '');
-    const title = document.getElementById('content-title')?.value || "Untitled";
 
+    if (!cls || !sub || !chp || !type) {
+      return alert("Please select Class, Subject, Chapter, and Content Type before submitting.");
+    }
+
+    const typeName = selType.options[selType.selectedIndex].text.replace(/📋 |💡 |🧩 |⚡ |📝 |✍️ |🎯 |🕹️ |📓 /g, '');
+    const rawTitle = (document.getElementById('content-title')?.value || "").trim();
+    let title = rawTitle;
     let payload = null;
 
+    // Input Validation by Type
+    if (type === 'quiz') {
+      const qText = (document.getElementById('quiz-q')?.value || "").trim();
+      const optA = (document.getElementById('opt-a')?.value || "").trim();
+      const optB = (document.getElementById('opt-b')?.value || "").trim();
+      const optC = (document.getElementById('opt-c')?.value || "").trim();
+      const optD = (document.getElementById('opt-d')?.value || "").trim();
+      if (!qText || !optA || !optB || !optC || !optD) {
+        return alert("Please fill in the Quiz Question and all 4 Options (A, B, C, D).");
+      }
+      if (!title) title = qText.length > 60 ? qText.substring(0, 60) + "..." : qText;
+      payload = [{
+        q: qText,
+        options: [optA, optB, optC, optD],
+        answer: parseInt(document.getElementById('quiz-correct').value, 10)
+      }];
+    } else if (type === 'tlm') {
+      const desc = (document.getElementById('tlm-desc')?.value || "").trim();
+      const file = document.getElementById('tlm-file')?.files[0];
+      if (!title) return alert("Please enter a Title for this TLM.");
+      if (!desc && !file) return alert("Please enter TLM instructions or attach a photo.");
+    } else {
+      if (!title) {
+        return alert(type.startsWith('qa_') ? "Please enter the Question Text in the top box." : "Please enter a Heading / Title.");
+      }
+      const plainText = quillEditor ? quillEditor.getText().trim() : "";
+      const hasMedia = quillEditor ? quillEditor.root.querySelector('img, .ql-formula') : null;
+      if (!plainText && !hasMedia) {
+        return alert("Please write the content / answer before submitting.");
+      }
+    }
+    
+    const btn = document.getElementById('save-btn');
+    btn.innerText = "⏳ Uploading..."; btn.disabled = true;
+
     try {
-      if (type === 'quiz') {
-        payload = [{ 
-          q: document.getElementById('quiz-q').value, 
-          options: [document.getElementById('opt-a').value, document.getElementById('opt-b').value, document.getElementById('opt-c').value, document.getElementById('opt-d').value], 
-          answer: parseInt(document.getElementById('quiz-correct').value) 
-        }];
-      } else if (type === 'tlm') {
-        const file = document.getElementById('tlm-file').files[0];
+      if (type === 'tlm') {
+        const desc = (document.getElementById('tlm-desc')?.value || "").trim();
+        const file = document.getElementById('tlm-file')?.files[0];
         let imgHtml = "";
         if (file) {
           const imgBase64 = await compressImageToBase64(file, 800);
-          imgHtml = `<img src="${imgBase64}" alt="TLM" style="max-width:100%; border-radius:12px; margin-top:10px;">`;
+          imgHtml = `<img src="${imgBase64}" alt="${escapeHtml(title)}" style="max-width:100%; border-radius:12px; margin-top:10px;">`;
         }
-        payload = `<h1>${title}</h1><p>${document.getElementById('tlm-desc').value}</p>${imgHtml}`;
-      } else {
+        payload = `<p>${escapeHtml(desc)}</p>${imgHtml}`;
+      } else if (type !== 'quiz') {
         payload = quillEditor.root.innerHTML;
       }
 
       await submitContent(cls, sub, chp, type, typeName, title, teacherDisplayName, auth.currentUser.uid, payload);
       
-      showToast("✅ Submitted to Admin for Review!");
+      sessionSubmitCount++;
+      document.getElementById('session-counter').innerText = `${sessionSubmitCount} submitted in this session`;
+      showToast("✅ Submitted! Ready for your next entry.");
       
       const pendingEl = document.getElementById('stat-my-pending');
-      pendingEl.innerText = parseInt(pendingEl.innerText || 0) + 1;
+      pendingEl.innerText = parseInt(pendingEl.innerText || 0, 10) + 1;
       
-      setTimeout(() => {
-        btn.innerText = "💾 Submit to Admin";
-        btn.disabled = false;
-        document.getElementById('editor-container').classList.add('hidden');
-        document.getElementById('sel-type').value = "";
-      }, 1500);
+      window.clearEditorFields();
+      btn.innerText = "💾 Submit & Add Next";
+      btn.disabled = false;
 
-    } catch (err) { alert("Error saving: " + err.message); btn.innerText = "💾 Submit to Admin"; btn.disabled = false; }
+    } catch (err) {
+      alert("Error saving: " + err.message);
+      btn.innerText = "💾 Submit & Add Next";
+      btn.disabled = false;
+    }
   };
 
   function showToast(msg) {
@@ -433,6 +642,12 @@
     t.innerText = msg;
     t.classList.remove('translate-y-20', 'opacity-0');
     setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 3000);
+  }
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js');
+    });
   }
 </script>
 </body>

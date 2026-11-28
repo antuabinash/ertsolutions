@@ -19,7 +19,7 @@
     --text: #3D4A5C; --card-shadow: 0 8px 32px rgba(58,134,255,0.10);
   }
   
-  /* Added PWA tap-highlight removal */
+  html { scroll-behavior: smooth; }
   * { 
     margin: 0; padding: 0; box-sizing: border-box; 
     -webkit-tap-highlight-color: transparent; 
@@ -41,13 +41,15 @@
   .logo span { color: var(--sun); }
   .logo img { height: 42px; width: auto; display: block; object-fit: contain; }
 
-  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul { list-style: none; display: flex; align-items: center; gap: 1.8rem; }
   nav ul a { text-decoration: none; color: var(--text); font-weight: 600; font-size: 0.95rem; transition: color 0.2s; }
   nav ul a:hover { color: var(--sky); }
+  .nav-cta { color: var(--sky) !important; font-weight: 800 !important; background: #EEF4FF; padding: 8px 16px; border-radius: 12px; transition: background 0.2s, transform 0.2s !important; }
+  .nav-cta:hover { background: #DCE8FF; transform: translateY(-1px); }
 
   /* HERO SECTION (WITH DARK IMAGE BACKGROUND) */
   .hero-section { 
-    background-image: linear-gradient(rgba(26, 26, 46, 0.75), rgba(26, 26, 46, 0.9)), url('bg-image.jpg');
+    background-image: linear-gradient(rgba(26, 26, 46, 0.78), rgba(26, 26, 46, 0.92)), url('bg-image.jpg');
     background-size: cover;
     background-position: center;
     padding-bottom: 30px;
@@ -115,7 +117,7 @@
   .c8 .cc-top { background: linear-gradient(135deg, #E0FFE6, #B0F0BD); } .c8 .cc-num { color: #1B8A3A; } .c8 .cc-bottom { color: #1B8A3A; }
 
   /* FEATURES & FOOTER */
-  .features { background: var(--dark); padding: 50px 5%; margin: 10px 0; }
+  .features { background: var(--dark); padding: 50px 5%; margin: 10px 0 0; }
   .features-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; text-align: center; }
   .feat-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
   .feat-title { font-family: 'Baloo 2', cursive; font-size: 1.2rem; font-weight: 700; color: var(--white); margin-bottom: 0.4rem; }
@@ -138,17 +140,17 @@
   .mobile-overlay.open { display: block; opacity: 1; }
   .drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
   .close-btn { font-size: 1.6rem; cursor: pointer; color: var(--dark); line-height: 1; }
-  .drawer-links { list-style: none; display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 2.5rem; }
-  .drawer-links a { text-decoration: none; color: var(--text); font-weight: 700; font-size: 1.1rem; }
+  .drawer-links { list-style: none; display: flex; flex-direction: column; gap: 1.2rem; margin-bottom: 2.5rem; }
+  .drawer-links a { text-decoration: none; color: var(--text); font-weight: 700; font-size: 1.05rem; display: block; padding: 6px 0; }
 
   /* MOBILE / TABLET */
   @media (max-width: 900px) {
     .hamburger { display: block; }
     nav ul { display: none; }
     
-    .hero-visual, .features, footer, .section-title, .hero-text .pill-label { display: none !important; }
+    .hero-visual { display: none !important; }
     
-    .hero-section { padding: 40px 0 30px; }
+    .hero-section { padding: 36px 0 28px; }
     
     .hero { grid-template-columns: 1fr; text-align: center; padding: 0 5%; gap: 1.5rem; }
     .hero-text h1 { font-size: 2.2rem; margin-bottom: 0.8rem; }
@@ -156,9 +158,13 @@
     
     .hero-stats { 
       display: flex; justify-content: space-around; 
-      width: 100%; padding: 1.2rem; gap: 1rem;
+      width: 100%; padding: 1.1rem; gap: 1rem;
     }
     
+    .section-title { margin-bottom: 1.5rem; }
+    .section-title h2 { font-size: 1.6rem; }
+    .section-title p { font-size: 0.9rem; }
+
     .classes-section { padding: 25px 5% 40px; }
     
     .classes-grid { grid-template-columns: 1fr; gap: 14px; }
@@ -171,6 +177,11 @@
     .cc-bottom { border-top: none; padding: 0 22px; background: var(--white); border-radius: 0 20px 20px 0; box-shadow: -4px 0 12px rgba(0,0,0,0.02); z-index: 2; }
     .cc-bottom span:first-child { display: none; } 
     .cc-bottom .cc-arrow { font-size: 1.5rem; }
+
+    .features { padding: 36px 5%; }
+    .features-inner { grid-template-columns: 1fr; gap: 1.8rem; }
+    .footer-inner { grid-template-columns: 1fr; gap: 1.8rem; text-align: center; }
+    .footer-brand .logo { justify-content: center; }
   }
   @media (max-width: 480px) {
     .hero-text h1 { font-size: 2rem; }
@@ -190,19 +201,18 @@
 
 <nav>
   <div class="nav-left">
-    <div class="hamburger" id="hamburger">☰</div>
-    <a href="#" class="logo">
-      <img src="logo.png" alt="ERT Odisha Logo">
+    <div class="hamburger" id="hamburger" aria-label="Open menu">☰</div>
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="ERT Odisha Logo" onerror="this.style.display='none'">
       ERT <span>Odisha</span>
     </a>
   </div>
   <ul>
-    <li><a href="#">Home</a></li>
-    <li><a href="#">About Us</a></li>
-    <li><a href="#">Our Team</a></li>
-    <li><a href="contributors.html">Contributors</a></li>
-    <li><a href="teacher-panel.html" class="text-sky font-bold">Teacher Panel</a></li>
-    <li><a href="#">Contact</a></li>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="#classes">Classes</a></li>
+    <li><a href="#features">About Us</a></li>
+    <li><a href="contributors.html">Leaderboard 🏆</a></li>
+    <li><a href="teacher-panel.html" class="nav-cta">👨‍🏫 Teacher Panel</a></li>
   </ul>
 </nav>
 
@@ -211,10 +221,10 @@
     <div class="hero-text">
       <div class="pill-label">🌟 Digital Learning Platform</div>
       <h1>Learn Smart,<br>Grow <em>Together</em></h1>
-      <p>Quality e-resources designed specially for students across Odisha.</p>
+      <p>Quality e-resources, lesson notes, flashcards & interactive quizzes designed specially for students and teachers across Odisha.</p>
       
       <div class="hero-stats">
-        <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Classes</div></div>
+        <div class="stat"><div class="stat-num">1–8</div><div class="stat-label">Classes</div></div>
         <div class="stat"><div class="stat-num">1000+</div><div class="stat-label">Resources</div></div>
         <div class="stat"><div class="stat-num">Free</div><div class="stat-label">Always</div></div>
       </div>
@@ -229,11 +239,11 @@
   </div>
 </section>
 
-<section class="classes-section">
+<section class="classes-section" id="classes">
   <div class="section-title">
     <div class="pill-label">📚 Choose Your Class</div>
     <h2>Select Your Class & Start Learning</h2>
-    <p>Pick your class below to access all study materials, notes & resources.</p>
+    <p>Pick your class below to access all study materials, notes, flashcards & quizzes.</p>
   </div>
 
   <div class="classes-grid">
@@ -272,7 +282,7 @@
   </div>
 </section>
 
-<section class="features">
+<section class="features" id="features">
   <div class="features-inner">
     <div><div class="feat-icon">📱</div><div class="feat-title">Works on Any Device</div><div class="feat-desc">Access all learning materials on your phone, tablet, or computer — wherever you are.</div></div>
     <div><div class="feat-icon">🆓</div><div class="feat-title">Completely Free</div><div class="feat-desc">All resources are freely available to every student across Odisha. No fees, no barriers.</div></div>
@@ -280,22 +290,29 @@
   </div>
 </section>
 
-<footer>
+<footer id="contact">
   <div class="footer-inner">
     <div class="footer-brand">
-      <a href="#" class="logo">
-        <img src="logo.png" alt="ERT Odisha Logo">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="ERT Odisha Logo" onerror="this.style.display='none'">
         ERT <span>Odisha</span>
       </a>
-      <p>Empowering students through innovative e-resources and digital materials for a better educational future in Odisha.</p>
+      <p>Empowering students through innovative e-resources and digital materials contributed by dedicated educators across Odisha.</p>
     </div>
     <div class="footer-col">
       <h4>Quick Links</h4>
-      <ul><li><a href="#">Home</a></li><li><a href="#">About Us</a></li><li><a href="contributors.html">Contributors</a></li><li><a href="#">Contact Us</a></li></ul>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#classes">All Classes (1–8)</a></li>
+        <li><a href="contributors.html">Top Contributors 🏆</a></li>
+      </ul>
     </div>
     <div class="footer-col">
-      <h4>Resources</h4>
-      <ul><li><a href="#">Learning Materials</a></li><li><a href="#">Teacher Guides</a></li><li><a href="#">Gallery</a></li></ul>
+      <h4>Educator Portals</h4>
+      <ul>
+        <li><a href="teacher-panel.html">👨‍🏫 Teacher Login & Panel</a></li>
+        <li><a href="admin-panel.html">🛡️ Admin Portal</a></li>
+      </ul>
     </div>
   </div>
   <div class="footer-bottom">© 2026 ERT Odisha · Education for All · Built with <span>❤️</span></div>
@@ -304,24 +321,22 @@
 <div class="mobile-overlay" id="mobile-overlay"></div>
 <div class="mobile-drawer" id="mobile-drawer">
   <div class="drawer-header">
-    <a href="#" class="logo">
-      <img src="logo.png" alt="ERT Odisha Logo">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="ERT Odisha Logo" onerror="this.style.display='none'">
       ERT <span>Odisha</span>
     </a>
     <div class="close-btn" id="close-btn">✕</div>
   </div>
   <ul class="drawer-links">
-    <li><a href="#">Home</a></li>
-    <li><a href="#">About Us</a></li>
-    <li><a href="#">Our Team</a></li>
-    <li><a href="contributors.html">Contributors</a></li>
-    <li><a href="teacher-panel.html" class="text-sky font-bold">Teacher Panel</a></li>
-    <li><a href="#">Contact Us</a></li>
+    <li><a href="index.html" onclick="toggleMenu()">🏠 Home</a></li>
+    <li><a href="#classes" onclick="toggleMenu()">📚 Choose Class</a></li>
+    <li><a href="contributors.html">🏆 Contributors Leaderboard</a></li>
+    <li><a href="teacher-panel.html" class="nav-cta" style="display:inline-block;">👨‍🏫 Teacher Panel</a></li>
+    <li><a href="admin-panel.html">🛡️ Admin Portal</a></li>
   </ul>
 </div>
 
 <script>
-  // Mobile drawer logic
   const hamburger = document.getElementById('hamburger');
   const drawer = document.getElementById('mobile-drawer');
   const overlay = document.getElementById('mobile-overlay');
@@ -331,7 +346,6 @@
   closeBtn.addEventListener('click', toggleMenu);
   overlay.addEventListener('click', toggleMenu);
 
-  // Register PWA Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('sw.js')
