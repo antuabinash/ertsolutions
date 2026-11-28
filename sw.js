@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ert-odisha-v9'; // Freshness & Offline Reliability Update
+const CACHE_NAME = 'ert-odisha-v10'; // Curriculum Subjects & Chapters Update
 
 const ASSETS_TO_CACHE = [
   './',
@@ -11,6 +11,7 @@ const ASSETS_TO_CACHE = [
   './admin-panel.html',
   './contributors.html',
   './firebase-engine.js',
+  './curriculum-data.js',
   './manifest.json',
   './logo.png',
   './bg-image.jpg'

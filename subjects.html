@@ -54,16 +54,16 @@
   .class-card {
     background: var(--white); border-radius: 24px; overflow: hidden; box-shadow: var(--card-shadow);
     cursor: pointer; transition: transform 0.25s, box-shadow 0.25s; text-decoration: none;
-    display: block; position: relative; opacity: 0; animation: fadeUp 0.4s ease forwards;
+    display: flex; flex-direction: column; position: relative; opacity: 0; animation: fadeUp 0.4s ease forwards;
     user-select: none; -webkit-user-select: none; 
   }
   .class-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(58,134,255,0.18); }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 
-  .cc-top { padding: 1.6rem 1.4rem 1rem; display: flex; flex-direction: column; align-items: center; }
+  .cc-top { flex: 1; padding: 1.6rem 1.4rem 1.1rem; display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .cc-emoji { font-size: 2.8rem; margin-bottom: 0.4rem; }
-  .cc-class { font-size: 0.75rem; font-weight: 700; color: #888; letter-spacing: 0.5px; text-transform: uppercase;}
-  .cc-odia { font-size: 1rem; font-weight: 700; color: var(--dark); margin-top: 0.3rem; text-align: center; }
+  .cc-class { font-size: 0.75rem; font-weight: 700; color: #666; letter-spacing: 0.5px; text-transform: uppercase; text-align: center; }
+  .cc-odia { font-size: 1.1rem; font-weight: 800; color: var(--dark); margin-top: 0.35rem; text-align: center; line-height: 1.35; }
   
   .cc-bottom {
     padding: 0.8rem 1.4rem 1.2rem; display: flex; align-items: center; justify-content: center;
@@ -94,7 +94,7 @@
       gap: 0 14px; padding: 16px 20px; border-radius: 20px 0 0 20px;
     }
     .cc-emoji { grid-column: 1; grid-row: 1 / span 2; margin: 0; font-size: 2.4rem; }
-    .cc-class { grid-column: 2; grid-row: 1; text-align: left; font-size: 0.85rem; align-self: end; padding-bottom: 2px;}
+    .cc-class { grid-column: 2; grid-row: 1; text-align: left; font-size: 0.78rem; align-self: end; padding-bottom: 2px;}
     .cc-odia { grid-column: 2; grid-row: 2; text-align: left; margin: 0; font-size: 1.15rem; align-self: start; }
 
     .cc-bottom {
@@ -132,55 +132,31 @@
     <div class="classes-grid" id="subject-grid"></div>
   </section>
 
-<script>
-  const commonSubjects = {
-    odia: { key: 'odia', name: 'Odia', odia: 'ଓଡ଼ିଆ', emoji: '📖', color: 'c3' },
-    math: { key: 'math', name: 'Mathematics', odia: 'ଗଣିତ', emoji: '🔢', color: 'c1' },
-    paribesa: { key: 'paribesa', name: 'Paribesa (EVS)', odia: 'ପରିବେଶ', emoji: '🌍', color: 'c2' },
-    eng: { key: 'eng', name: 'English', odia: 'ଇଂରାଜୀ', emoji: '🔤', color: 'c4' },
-    sci: { key: 'sci', name: 'Science', odia: 'ବିଜ୍ଞାନ', emoji: '🔬', color: 'c6' },
-    soc: { key: 'soc', name: 'Social Science', odia: 'ସାମାଜିକ ବିଜ୍ଞାନ', emoji: '🏛️', color: 'c7' },
-    hindi: { key: 'hindi', name: 'Hindi', odia: 'ହିନ୍ଦୀ', emoji: '✍️', color: 'c5' },
-    skt: { key: 'skt', name: 'Sanskrit', odia: 'ସଂସ୍କୃତ', emoji: '🕉️', color: 'c8' }
-  };
-
-  const classSubjectsMap = {
-    '1': [commonSubjects.odia, commonSubjects.math],
-    '2': [commonSubjects.odia, commonSubjects.math],
-    '3': [commonSubjects.odia, commonSubjects.math, commonSubjects.paribesa, commonSubjects.eng],
-    '4': [commonSubjects.odia, commonSubjects.math, commonSubjects.paribesa, commonSubjects.eng],
-    '5': [commonSubjects.odia, commonSubjects.math, commonSubjects.paribesa, commonSubjects.eng],
-    '6': [commonSubjects.odia, commonSubjects.math, commonSubjects.sci, commonSubjects.soc, commonSubjects.eng, commonSubjects.hindi, commonSubjects.skt],
-    '7': [commonSubjects.odia, commonSubjects.math, commonSubjects.sci, commonSubjects.soc, commonSubjects.eng, commonSubjects.hindi, commonSubjects.skt],
-    '8': [commonSubjects.odia, commonSubjects.math, commonSubjects.sci, commonSubjects.soc, commonSubjects.eng, commonSubjects.hindi, commonSubjects.skt]
-  };
-
-  const classNamesOdia = {
-    '1': "ପ୍ରଥମ ଶ୍ରେଣୀ", '2': "ଦ୍ୱିତୀୟ ଶ୍ରେଣୀ", '3': "ତୃତୀୟ ଶ୍ରେଣୀ", '4': "ଚତୁର୍ଥ ଶ୍ରେଣୀ",
-    '5': "ପଞ୍ଚମ ଶ୍ରେଣୀ", '6': "ଷଷ୍ଠ ଶ୍ରେଣୀ", '7': "ସପ୍ତମ ଶ୍ରେଣୀ", '8': "ଅଷ୍ଟମ ଶ୍ରେଣୀ"
-  };
+<script type="module">
+  import { getClassData } from './curriculum-data.js';
 
   function renderSubjects() {
     const hashString = window.location.hash.substring(1);
     const urlParams = new URLSearchParams(hashString);
-    let classId = urlParams.get('class') || '1';
-    if (!classSubjectsMap[classId]) classId = '1';
+    const rawClassId = urlParams.get('class') || '1';
+    const clsData = getClassData(rawClassId);
+    const classId = clsData.classId;
 
-    document.getElementById('subject-title').innerText = classNamesOdia[classId];
-    document.getElementById('class-subtitle').innerText = `Class ${classId} • Select Subject`;
+    document.getElementById('subject-title').innerText = clsData.className;
+    document.getElementById('class-subtitle').innerText = `Class ${classId} • ${clsData.subjects.length} Subjects`;
 
     const subjectGrid = document.getElementById('subject-grid');
     subjectGrid.innerHTML = '';
-    const classSubjects = classSubjectsMap[classId] || [];
     
-    classSubjects.forEach((sub, index) => {
+    clsData.subjects.forEach((sub, index) => {
       const delay = index * 0.05;
+      const chapCount = sub.chapters ? sub.chapters.length : 0;
       const subHTML = `
         <a href="chapters.html#class=${classId}&subject=${sub.key}" class="class-card ${sub.color}" style="animation-delay: ${delay}s">
           <div class="cc-top">
             <div class="cc-emoji">${sub.emoji}</div>
-            <div class="cc-class">${sub.name}</div>
-            <div class="cc-odia">${sub.odia}</div>
+            <div class="cc-class">${sub.eng} • ${chapCount} Chapters</div>
+            <div class="cc-odia">${sub.name}</div>
           </div>
           <div class="cc-bottom">
             <span>Open</span>

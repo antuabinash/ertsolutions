@@ -38,7 +38,7 @@
       <button type="button" onclick="handleSmartBack()" class="back-btn flex-shrink-0" aria-label="Go Back">❮</button>
       <div class="min-w-0">
         <h1 class="font-baloo text-xl font-bold text-dark leading-tight truncate max-w-[240px] sm:max-w-md" id="page-title">Loading...</h1>
-        <p class="text-xs font-bold text-sky uppercase tracking-widest" id="page-subtitle">...</p>
+        <p class="text-xs font-bold text-sky uppercase tracking-widest truncate max-w-[240px] sm:max-w-lg" id="page-subtitle">...</p>
       </div>
     </div>
     <a href="index.html" class="back-btn flex-shrink-0" title="Home">🏠</a>
@@ -175,6 +175,7 @@
 
 <script type="module">
   import { fetchLiveContent, getChapterContentCounts } from './firebase-engine.js';
+  import { getSubjectData, getChapterData } from './curriculum-data.js';
 
   let currentClassId = '1';
   let currentSubjectKey = 'odia';
@@ -204,7 +205,6 @@
   }
 
   window.handleSmartBack = () => {
-    const baseViewer = `viewer.html#class=${currentClassId}&subject=${currentSubjectKey}&chapter=${currentChapterNum}&type=`;
     if (currentContentType.startsWith('lesson_') && currentContentType !== 'lesson_menu') {
       window.location.hash = `#class=${currentClassId}&subject=${currentSubjectKey}&chapter=${currentChapterNum}&type=lesson_menu`;
     } else if (currentContentType.startsWith('qa_')) {
@@ -235,7 +235,10 @@
     currentChapterNum = urlParams.get('chapter') || '01';
     currentContentType = urlParams.get('type') || 'notes';
 
-    document.getElementById('page-subtitle').innerText = `Class ${currentClassId} • Ch ${currentChapterNum}`;
+    const subData = getSubjectData(currentClassId, currentSubjectKey);
+    const chapData = getChapterData(currentClassId, currentSubjectKey, currentChapterNum);
+    const chapTitle = chapData ? `Ch ${currentChapterNum}: ${chapData.name}` : `Ch ${currentChapterNum}`;
+    document.getElementById('page-subtitle').innerText = `Class ${currentClassId} • ${subData ? subData.name : currentSubjectKey} • ${chapTitle}`;
     hideAllViews();
 
     // 1. Render Q&A Menu

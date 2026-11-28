@@ -53,16 +53,16 @@
   .class-card {
     background: var(--white); border-radius: 24px; overflow: hidden; box-shadow: var(--card-shadow);
     cursor: pointer; transition: transform 0.25s, box-shadow 0.25s; text-decoration: none;
-    display: block; position: relative; opacity: 0; animation: fadeUp 0.4s ease forwards;
+    display: flex; flex-direction: column; position: relative; opacity: 0; animation: fadeUp 0.4s ease forwards;
     user-select: none; -webkit-user-select: none;
   }
   .class-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(58,134,255,0.18); }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 
-  .cc-top { padding: 1.6rem 1.4rem 1rem; display: flex; flex-direction: column; align-items: center; }
-  .cc-emoji { font-size: 2.8rem; margin-bottom: 0.4rem; font-family: 'Baloo 2', cursive; font-weight: 800; line-height: 1;}
-  .cc-class { font-size: 0.75rem; font-weight: 700; color: #888; letter-spacing: 0.5px; text-transform: uppercase;}
-  .cc-odia { font-size: 1rem; font-weight: 700; color: var(--dark); margin-top: 0.3rem; text-align: center; }
+  .cc-top { flex: 1; padding: 1.5rem 1.3rem 1.1rem; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .cc-emoji { font-size: 2.5rem; margin-bottom: 0.35rem; font-family: 'Baloo 2', cursive; font-weight: 800; line-height: 1;}
+  .cc-class { font-size: 0.72rem; font-weight: 700; color: #777; letter-spacing: 0.5px; text-transform: uppercase;}
+  .cc-odia { font-size: 1.02rem; font-weight: 800; color: var(--dark); margin-top: 0.35rem; text-align: center; line-height: 1.35; }
   
   .cc-bottom {
     padding: 0.8rem 1.4rem 1.2rem; display: flex; align-items: center; justify-content: center;
@@ -92,9 +92,9 @@
       flex: 1; display: grid; grid-template-columns: auto 1fr; align-items: center;
       gap: 0 14px; padding: 16px 20px; border-radius: 20px 0 0 20px;
     }
-    .cc-emoji { grid-column: 1; grid-row: 1 / span 2; margin: 0; font-size: 2.2rem; }
-    .cc-class { grid-column: 2; grid-row: 1; text-align: left; font-size: 0.85rem; align-self: end; padding-bottom: 2px;}
-    .cc-odia { grid-column: 2; grid-row: 2; text-align: left; margin: 0; font-size: 1.15rem; align-self: start; }
+    .cc-emoji { grid-column: 1; grid-row: 1 / span 2; margin: 0; font-size: 2.1rem; min-width: 42px; text-align: center; }
+    .cc-class { grid-column: 2; grid-row: 1; text-align: left; font-size: 0.75rem; align-self: end; padding-bottom: 2px;}
+    .cc-odia { grid-column: 2; grid-row: 2; text-align: left; margin: 0; font-size: 1.08rem; align-self: start; }
 
     .cc-bottom {
       border-top: none; padding: 0 22px; background: var(--white); border-radius: 0 20px 20px 0;
@@ -105,7 +105,7 @@
   }
   @media (max-width: 480px) {
     .cc-top { padding: 14px 16px; gap: 0 12px; }
-    .cc-emoji { font-size: 2.2rem; }
+    .cc-emoji { font-size: 1.95rem; min-width: 38px; }
     .cc-bottom { padding: 0 18px; }
   }
 </style>
@@ -131,49 +131,36 @@
     <div class="classes-grid" id="chapter-list"></div>
   </section>
 
-<script>
-  const subjectNames = {
-    odia: 'Odia (ଓଡ଼ିଆ)', math: 'Mathematics (ଗଣିତ)', paribesa: 'Paribesa (ପରିବେଶ)', 
-    eng: 'English (ଇଂରାଜୀ)', sci: 'Science (ବିଜ୍ଞାନ)', soc: 'Social Science (ସାମାଜିକ ବିଜ୍ଞାନ)', 
-    hindi: 'Hindi (ହିନ୍ଦୀ)', skt: 'Sanskrit (ସଂସ୍କୃତ)'
-  };
-
-  const chaptersData = [
-    { num: "01", eng: "Chapter One", odia: "ପ୍ରଥମ ଅଧ୍ୟାୟ" },
-    { num: "02", eng: "Chapter Two", odia: "ଦ୍ୱିତୀୟ ଅଧ୍ୟାୟ" },
-    { num: "03", eng: "Chapter Three", odia: "ତୃତୀୟ ଅଧ୍ୟାୟ" },
-    { num: "04", eng: "Chapter Four", odia: "ଚତୁର୍ଥ ଅଧ୍ୟାୟ" },
-    { num: "05", eng: "Chapter Five", odia: "ପଞ୍ଚମ ଅଧ୍ୟାୟ" },
-    { num: "06", eng: "Chapter Six", odia: "ଷଷ୍ଠ ଅଧ୍ୟାୟ" },
-    { num: "07", eng: "Chapter Seven", odia: "ସପ୍ତମ ଅଧ୍ୟାୟ" },
-    { num: "08", eng: "Chapter Eight", odia: "ଅଷ୍ଟମ ଅଧ୍ୟାୟ" },
-    { num: "09", eng: "Chapter Nine", odia: "ନବମ ଅଧ୍ୟାୟ" },
-    { num: "10", eng: "Chapter Ten", odia: "ଦଶମ ଅଧ୍ୟାୟ" }
-  ];
+<script type="module">
+  import { getClassData, getSubjectData } from './curriculum-data.js';
 
   function renderChapters() {
     const hashString = window.location.hash.substring(1);
     const urlParams = new URLSearchParams(hashString);
-    const classId = urlParams.get('class') || '1';
-    const subjectKey = urlParams.get('subject') || 'odia';
+    const rawClassId = urlParams.get('class') || '1';
+    const clsData = getClassData(rawClassId);
+    const classId = clsData.classId;
+    const rawSubjectKey = urlParams.get('subject') || clsData.subjects[0].key;
+    const subData = getSubjectData(classId, rawSubjectKey);
+    const subjectKey = subData.key;
 
     document.getElementById('back-btn').href = `subjects.html#class=${classId}`;
-    document.getElementById('page-title').innerText = subjectNames[subjectKey] || 'Chapters';
-    document.getElementById('page-subtitle').innerText = `Class ${classId} • Select Chapter`;
+    document.getElementById('page-title').innerText = `${subData.name}`;
+    document.getElementById('page-subtitle').innerText = `Class ${classId} (${clsData.className}) • ${subData.chapters.length} Chapters`;
 
     const chapterList = document.getElementById('chapter-list');
     chapterList.innerHTML = '';
     
-    chaptersData.forEach((chapter, index) => {
-      const delay = index * 0.04; 
+    subData.chapters.forEach((chapter, index) => {
+      const delay = Math.min(index * 0.03, 0.5); 
       const colorClass = `c${(index % 8) + 1}`; 
       
       const cardHTML = `
         <a href="content.html#class=${classId}&subject=${subjectKey}&chapter=${chapter.num}" class="class-card ${colorClass}" style="animation-delay: ${delay}s">
           <div class="cc-top">
             <div class="cc-emoji">${chapter.num}</div>
-            <div class="cc-class">${chapter.eng}</div>
-            <div class="cc-odia">${chapter.odia}</div>
+            <div class="cc-class">ଅଧ୍ୟାୟ ${chapter.num} • CHAPTER ${chapter.num}</div>
+            <div class="cc-odia">${chapter.name}</div>
           </div>
           <div class="cc-bottom">
             <span>Open</span>

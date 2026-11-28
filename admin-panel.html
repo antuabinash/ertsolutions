@@ -106,10 +106,10 @@
                 <option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option><option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option>
               </select>
               <select id="filter-subject" class="px-3 py-2 rounded-lg border outline-none text-sm font-bold text-slate-600" onchange="applyLiveFilter()"><option value="ALL">All Subjects</option>
-                <option value="odia">Odia</option><option value="math">Mathematics</option><option value="eng">English</option><option value="sci">Science</option><option value="soc">Social Science</option><option value="paribesa">Paribesa (EVS)</option><option value="hindi">Hindi</option><option value="skt">Sanskrit</option>
+                <option value="odia">Odia (ଓଡ଼ିଆ)</option><option value="math">Mathematics (ଗଣିତ)</option><option value="eng">English (ଇଂରାଜୀ)</option><option value="sci">Science (ଜିଜ୍ଞାସା)</option><option value="soc">Social Science</option><option value="paribesa">EVS (ପରିବେଶ)</option><option value="kalakruti">Kalakruti (କଳାକୃତି)</option><option value="hindi">Hindi</option><option value="skt">Sanskrit</option>
               </select>
               <select id="filter-chapter" class="px-3 py-2 rounded-lg border outline-none text-sm font-bold text-slate-600" onchange="applyLiveFilter()"><option value="ALL">All Chapters</option>
-                <option value="01">Ch 1</option><option value="02">Ch 2</option><option value="03">Ch 3</option><option value="04">Ch 4</option><option value="05">Ch 5</option><option value="06">Ch 6</option><option value="07">Ch 7</option><option value="08">Ch 8</option><option value="09">Ch 9</option><option value="10">Ch 10</option>
+                <option value="01">Ch 01</option><option value="02">Ch 02</option><option value="03">Ch 03</option><option value="04">Ch 04</option><option value="05">Ch 05</option><option value="06">Ch 06</option><option value="07">Ch 07</option><option value="08">Ch 08</option><option value="09">Ch 09</option><option value="10">Ch 10</option><option value="11">Ch 11</option><option value="12">Ch 12</option><option value="13">Ch 13</option><option value="14">Ch 14</option><option value="15">Ch 15</option><option value="16">Ch 16</option><option value="17">Ch 17</option><option value="18">Ch 18</option><option value="19">Ch 19</option><option value="20">Ch 20</option><option value="21">Ch 21</option><option value="22">Ch 22</option><option value="23">Ch 23</option><option value="24">Ch 24</option><option value="25">Ch 25</option><option value="26">Ch 26</option>
               </select>
               <select id="filter-type" class="px-3 py-2 rounded-lg border outline-none text-sm font-bold text-slate-600" onchange="applyLiveFilter()"><option value="ALL">All Content</option>
                 <option value="notes">Notes</option>
@@ -186,6 +186,7 @@
 
 <script type="module">
   import { getPendingContent, getLiveContentAll, approveContent, rejectContent, updatePendingContent, deleteLiveContent, updateLiveContent, loginUser, logoutUser, getAdminStats, auth } from './firebase-engine.js';
+  import { getSubjectData, getChapterData, SUBJECT_LABELS } from './curriculum-data.js';
   import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
   let pendingData = []; let liveData = [];
@@ -196,6 +197,14 @@
     const div = document.createElement('div');
     div.innerText = str || '';
     return div.innerHTML;
+  }
+
+  function formatLocationBadge(item) {
+    const subData = getSubjectData(item.class, item.subject);
+    const chapData = getChapterData(item.class, item.subject, item.chapter);
+    const subLabel = subData ? subData.name : (SUBJECT_LABELS[item.subject] || item.subject);
+    const chapLabel = chapData ? `Ch ${item.chapter}: ${chapData.name}` : `Ch ${item.chapter}`;
+    return `Class ${item.class} • ${subLabel} • ${chapLabel}`;
   }
 
   function renderQuizPreview(quizArr) {
@@ -287,7 +296,7 @@
             <div>
               <div class="flex flex-wrap gap-2 items-center mb-1">
                 <span class="px-2 py-0.5 rounded text-xs font-bold bg-orange-100 text-orange-600 uppercase">Reviewing</span>
-                <span class="text-xs font-bold text-slate-400 bg-slate-100 px-2 py-1 rounded">Class ${escapeHtml(item.class)} • ${escapeHtml(item.subject)} • Ch ${escapeHtml(item.chapter)} • ${escapeHtml(item.typeName)}</span>
+                <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded">${escapeHtml(formatLocationBadge(item))} • ${escapeHtml(item.typeName)}</span>
               </div>
               <h3 class="font-bold text-lg text-dark">${escapeHtml(item.title)}</h3>
               <p class="text-sm font-bold text-slate-500">👨‍🏫 By ${escapeHtml(item.author)}</p>
@@ -342,9 +351,9 @@
           <div class="flex items-start gap-4">
             <div class="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-slate-200 text-slate-600 font-bold text-sm">${slNo}</div>
             <div>
-              <div class="flex gap-2 items-center mb-1">
+              <div class="flex flex-wrap gap-2 items-center mb-1">
                 <span class="px-2 py-0.5 rounded text-xs font-bold bg-emerald-100 text-emerald-700 uppercase">Live</span>
-                <span class="text-xs font-bold text-slate-400 bg-slate-100 px-2 py-1 rounded">Class ${escapeHtml(item.class)} • ${escapeHtml(item.subject)} • Ch ${escapeHtml(item.chapter)}</span>
+                <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded">${escapeHtml(formatLocationBadge(item))}</span>
               </div>
               <h3 class="font-bold text-lg text-dark">${escapeHtml(item.title)} <span class="text-sm font-normal text-slate-400">(${escapeHtml(item.typeName)})</span></h3>
               <p class="text-sm font-bold text-slate-500">👨‍🏫 ${escapeHtml(item.author)}</p>
@@ -462,7 +471,6 @@
         ],
         answer: parseInt(document.getElementById('edit-quiz-ans').value, 10)
       };
-      // Preserve any additional questions in the array if present
       const restQuestions = Array.isArray(currentItem.content) && currentItem.content.length > 1 ? currentItem.content.slice(1) : [];
       newContent = [updatedFirstQuestion, ...restQuestions];
       document.getElementById('modal-content-view').innerHTML = renderQuizPreview(newContent);

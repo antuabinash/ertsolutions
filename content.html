@@ -24,14 +24,14 @@
 <body class="text-slate-700">
 
   <nav class="nav-bar">
-    <div class="flex items-center gap-4">
-      <a href="chapters.html" id="back-btn" class="back-btn" aria-label="Back to chapters">❮</a>
-      <div>
-        <h1 class="font-baloo text-xl font-bold text-dark leading-tight" id="page-title">Loading...</h1>
-        <p class="text-xs font-bold text-sky uppercase tracking-widest" id="page-subtitle">...</p>
+    <div class="flex items-center gap-4 min-w-0">
+      <a href="chapters.html" id="back-btn" class="back-btn flex-shrink-0" aria-label="Back to chapters">❮</a>
+      <div class="min-w-0">
+        <h1 class="font-baloo text-lg sm:text-xl font-bold text-dark leading-tight truncate" id="page-title">Loading...</h1>
+        <p class="text-xs font-bold text-sky uppercase tracking-widest truncate" id="page-subtitle">...</p>
       </div>
     </div>
-    <a href="index.html" class="back-btn" title="Home">🏠</a>
+    <a href="index.html" class="back-btn flex-shrink-0" title="Home">🏠</a>
   </nav>
 
   <main class="max-w-4xl mx-auto px-5 py-8">
@@ -88,8 +88,7 @@
 
 <script type="module">
   import { getChapterContentCounts } from './firebase-engine.js';
-
-  const subjectNames = { odia: 'Odia (ଓଡ଼ିଆ)', math: 'Math (ଗଣିତ)', paribesa: 'EVS (ପରିବେଶ)', eng: 'English (ଇଂରାଜୀ)', sci: 'Science (ବିଜ୍ଞାନ)', soc: 'Social Sci (ସାମାଜିକ ବିଜ୍ଞାନ)', hindi: 'Hindi (ହିନ୍ଦୀ)', skt: 'Sanskrit (ସଂସ୍କୃତ)' };
+  import { getSubjectData, getChapterData, SUBJECT_LABELS } from './curriculum-data.js';
 
   async function parseURL() {
     const hashString = window.location.hash.substring(1);
@@ -98,9 +97,12 @@
     const subjectKey = urlParams.get('subject') || 'odia';
     const chapterNum = urlParams.get('chapter') || '01';
 
+    const subData = getSubjectData(classId, subjectKey);
+    const chapData = getChapterData(classId, subjectKey, chapterNum);
+
     document.getElementById('back-btn').href = `chapters.html#class=${classId}&subject=${subjectKey}`;
-    document.getElementById('page-title').innerText = `Chapter ${chapterNum}`;
-    document.getElementById('page-subtitle').innerText = `Class ${classId} • ${subjectNames[subjectKey] || subjectKey}`;
+    document.getElementById('page-title').innerText = chapData ? `${chapterNum}. ${chapData.name}` : `Chapter ${chapterNum}`;
+    document.getElementById('page-subtitle').innerText = `Class ${classId} • ${subData ? subData.name : (SUBJECT_LABELS[subjectKey] || subjectKey)}`;
 
     const baseHref = `viewer.html#class=${classId}&subject=${subjectKey}&chapter=${chapterNum}&type=`;
     document.getElementById('link-notes').href = baseHref + 'notes';
